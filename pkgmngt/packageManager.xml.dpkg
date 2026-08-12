@@ -160,7 +160,7 @@
         <term><parameter>--without-libselinux</parameter></term>
         <listitem>
           <para>Disable building for <application>selinux</application>, which
-          is not used with LFS/BLFS.</para>
+          is not used with LFS/GLFS.</para>
         </listitem>
       </varlistentry>
 

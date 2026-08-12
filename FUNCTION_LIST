@@ -1,16 +1,16 @@
-This is the list of functions used in jhalfs, excluding BLFS tool functions
+This is the list of functions used in jhalfs, excluding GLFS tool functions
 and functions defined in {C,H}LFS/master.sh.
 I felt the need for documenting it when trying to add package management.
 Functions are listed in alphabetical order, with a short description and the
 file where they are defined.
 
 --------------------------------------------------------------------------
-install_blfs_tools():
-From common/libs/func_install_blfs.
-Description: Copy the needed files to `BLFS_ROOT'. Initialize
+install_glfs_tools():
+From common/libs/func_install_glfs.
+Description: Copy the needed files to `GLFS_ROOT'. Initialize
 the package tracking. Generates a `configuration' file from
 the tool dependencies settings, and use it to generate
-scriptlets from the blfs book. Uses those scriptlets to download the
+scriptlets from the glfs book. Uses those scriptlets to download the
 needed tarballs. Then generates a Makefile for building the dependencies.
 Called by: jhalfs
 --------------------------------------------------------------------------
@@ -36,7 +36,7 @@ and a package name to `MISSING_FILES.DMP'.
 create_urls():
 From common/libs/func_download_pkgs.
 Description: Runs xsltproc with stylesheet urls.xsl on chapter 3 of the
-book. Add BLFS dependencies and custom dependencies if `BLFS_TOOLS' is `y'
+book. Add GLFS dependencies and custom dependencies if `GLFS_TOOLS' is `y'
 and `CUSTOM_TOOLS' is `y' respectively.
 Called by: get_sources
 --------------------------------------------------------------------------

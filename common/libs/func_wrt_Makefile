@@ -41,7 +41,7 @@ PRT_DU_CR      = echo -e "\nKB: \`du -skx --exclude=\$(SCRIPT_ROOT) --exclude=lo
 
 ADD_REPORT       = $REPORT
 ADD_CUSTOM_TOOLS = $CUSTOM_TOOLS
-ADD_BLFS_TOOLS   = $BLFS_TOOL
+ADD_GLFS_TOOLS   = $GLFS_TOOL
 PKGMNGT          = $PKGMNGT
 WRAP_INSTALL     = $WRAP_INSTALL
 CPUSET           = $CPUSET

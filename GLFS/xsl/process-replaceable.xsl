@@ -52,7 +52,7 @@
 <!-- end of host/domain name variables -->
 
 <!--===================================================================-->
-<!-- keyboard layout for the gdm page (as of BLFS 9.0) -->
+<!-- keyboard layout for the gdm page (as of GLFS 9.0) -->
   <xsl:param name="xkblayout" select="'us'"/>
 
 <!--===================================================================-->
@@ -87,7 +87,7 @@
       <xsl:when test="contains(string(),'@modifier')">
         <xsl:copy-of select="$lang-modifier"/>
       </xsl:when>
-<!-- keyboard layout for X/waylang (only GDM as of BLFS-9.0) -->
+<!-- keyboard layout for X/waylang (only GDM as of GLFS-9.0) -->
       <xsl:when test="contains(string(),'layout')">
         <xsl:copy-of select="$xkblayout"/>
       </xsl:when>

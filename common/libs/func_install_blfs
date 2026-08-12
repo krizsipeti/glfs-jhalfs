@@ -1,73 +1,73 @@
 #!/bin/bash
 
-#----------------------------# Prepare BLFS_ROOT and extract
-install_blfs_tools() {       # the scriptlets to build
+#----------------------------# Prepare GLFS_ROOT and extract
+install_glfs_tools() {       # the scriptlets to build
 #----------------------------# the dependency tools
 set -e
 # Install the files
-[[ ! -d "${BUILDDIR}${BLFS_ROOT}" ]] && {
-    sudo mkdir -pv "${BUILDDIR}${BLFS_ROOT}"
-    sudo chown "$USER" "${BUILDDIR}${BLFS_ROOT}"
+[[ ! -d "${BUILDDIR}${GLFS_ROOT}" ]] && {
+    sudo mkdir -pv "${BUILDDIR}${GLFS_ROOT}"
+    sudo chown "$USER" "${BUILDDIR}${GLFS_ROOT}"
 }
-cp -r BLFS/* ${BUILDDIR}${BLFS_ROOT}
-cp -r menu ${BUILDDIR}${BLFS_ROOT}
-cp $COMMON_DIR/progress_bar.sh ${BUILDDIR}${BLFS_ROOT}
-cp README.BLFS CHEATSHEET.BLFS ${BUILDDIR}${BLFS_ROOT}
+cp -r GLFS/* ${BUILDDIR}${GLFS_ROOT}
+cp -r menu ${BUILDDIR}${GLFS_ROOT}
+cp $COMMON_DIR/progress_bar.sh ${BUILDDIR}${GLFS_ROOT}
+cp README.GLFS CHEATSHEET.GLFS ${BUILDDIR}${GLFS_ROOT}
 if [ "$WRAP_INSTALL" = y ]; then
   sed -e 's/PKGDIR/JH_UNPACKDIR/' \
       -e 's/PKG_DEST/JH_PKG_DIR/' \
-      $PKGMNGTDIR/packInstall.sh > ${BUILDDIR}${BLFS_ROOT}/packInstall.sh
+      $PKGMNGTDIR/packInstall.sh > ${BUILDDIR}${GLFS_ROOT}/packInstall.sh
 fi
 
 # Set some harcoded envars to their proper values
 sed -i s@tracking-dir@$TRACKING_DIR@ \
-    ${BUILDDIR}${BLFS_ROOT}/{Makefile,gen-makefile.sh,gen_pkg_book.sh}
+    ${BUILDDIR}${GLFS_ROOT}/{Makefile,gen-makefile.sh,gen_pkg_book.sh}
 
-# Fix menuconfig.py for blfs
-pushd ${BUILDDIR}${BLFS_ROOT} >/dev/null
-patch menu/menuconfig.py blfs-menu.patch
+# Fix menuconfig.py for glfs
+pushd ${BUILDDIR}${GLFS_ROOT} >/dev/null
+patch menu/menuconfig.py glfs-menu.patch
 popd
 
 # If we have a working copy, copy it:
-if [[ "$BLFS_WORKING_COPY" = "y" ]]; then
-echo "copying the local BLFS working copy (may take some time)"
+if [[ "$GLFS_WORKING_COPY" = "y" ]]; then
+echo "copying the local GLFS working copy (may take some time)"
 # -r: recursive; -u: only if newer; -T: otherwise, would copy to a subdirectory
-# of blfs-xml, if blfs-xml already exists; --preserve=timestamps: if the local
+# of glfs-xml, if glfs-xml already exists; --preserve=timestamps: if the local
 # book has already been validated, tmp is posterior to the others, and
 # validation will not be done again.
 # sudo is needed because make (below) may already have been run and
 # may have put some files owned by root
-  sudo cp -ruT --preserve=timestamps $BLFS_WC_LOCATION \
-                                ${BUILDDIR}${BLFS_ROOT}/$BLFS_XML
+  sudo cp -ruT --preserve=timestamps $GLFS_WC_LOCATION \
+                                ${BUILDDIR}${GLFS_ROOT}/$GLFS_XML
 fi
 
 # Copy the LFS book. Note that now, the book is downloaded before running
-# the BLFS tools.
+# the GLFS tools.
 sudo cp -ruT --preserve=timestamps $BOOK \
-                              ${BUILDDIR}${BLFS_ROOT}/$LFS_XML
+                              ${BUILDDIR}${GLFS_ROOT}/$LFS_XML
 
 # Downloads the book if necessary, initialize the tracking file and the
 # package database.
 # updating first is needed if the xml sources have already been cloned
 # and we want to set the branches.
-# Note that if LFS-BRANCH or BLFS-BRANCH is empty, which may happen
+# Note that if LFS-BRANCH or GLFS-BRANCH is empty, which may happen
 # if using a working copy, then the corresponding update is not
-# performed by make (see BLFS/Makefile).
+# performed by make (see GLFS/Makefile).
 # sudo is needed if $BUILDDIR/var/lib is owned by root and /var/lib/jhalfs
 # has to be created
-sudo make -j1 -C $BUILDDIR$BLFS_ROOT             \
+sudo make -j1 -C $BUILDDIR$GLFS_ROOT             \
           REV=$INITSYS                           \
           LFS-BRANCH=${COMMIT}                   \
-          BLFS-BRANCH=${BLFS_COMMIT}             \
+          GLFS-BRANCH=${GLFS_COMMIT}             \
           update
-sudo make -j1 -C $BUILDDIR$BLFS_ROOT             \
+sudo make -j1 -C $BUILDDIR$GLFS_ROOT             \
           REV=$INITSYS                           \
           TRACKING_DIR=$BUILDDIR$TRACKING_DIR    \
-          LFS_XML=$BUILDDIR$BLFS_ROOT/$LFS_XML   \
+          LFS_XML=$BUILDDIR$GLFS_ROOT/$LFS_XML   \
           LFS-BRANCH="${COMMIT}"                 \
-          BLFS_XML=$BUILDDIR$BLFS_ROOT/$BLFS_XML \
-          BLFS-BRANCH=${BLFS_COMMIT}             \
-          $BUILDDIR$BLFS_ROOT/packages.xml
+          GLFS_XML=$BUILDDIR$GLFS_ROOT/$GLFS_XML \
+          GLFS-BRANCH=${GLFS_COMMIT}             \
+          $BUILDDIR$GLFS_ROOT/packages.xml
 
 # But then $BUILDDIR/var/lib/ is owned by root if just created, which
 # prevents $LUSER to create "nss_db". The problem is that $LUSER
@@ -75,7 +75,7 @@ sudo make -j1 -C $BUILDDIR$BLFS_ROOT             \
 # and do it in master.sh for chapter 4.
 #sudo chown $LUSER:$LGROUP $BUILDDIR/var/lib
 
-# Because the BLFS Makefile is supposed to be used in chroot (or booted)
+# Because the GLFS Makefile is supposed to be used in chroot (or booted)
 # mode, the tracking file has wrong path for DTD. Change it:
 sudo sed -i s@$BUILDDIR@@ $BUILDDIR$TRACKING_DIR/instpkg.xml
 
@@ -122,7 +122,7 @@ else
   LINE_GIT='#CONFIG_git is not set'
 fi
 
-cat >$BUILDDIR$BLFS_ROOT/configuration <<EOF
+cat >$BUILDDIR$GLFS_ROOT/configuration <<EOF
 $LINE_LIBXML
 $LINE_LIBXSLT
 $LINE_WGET
@@ -135,7 +135,7 @@ optDependency=2
 SUDO=n
 LANGUAGE=$LANG
 WRAP_INSTALL=$WRAP_INSTALL
-PACK_INSTALL=/blfs_root/packInstall.sh
+PACK_INSTALL=/glfs_root/packInstall.sh
 DEL_LA_FILES=$DEL_LA_FILES
 STATS=n
 SRC_ARCHIVE=/sources
@@ -147,27 +147,27 @@ EOF
 for OPT_VAR in CFLAGS CXXFLAGS LDFLAGS; do
   eval optVal=\$${OPT_VAR}_$DEF_OPT_MODE
   if [ -n "$optVal" ] && [ "$optVal" != unset ]; then
-    echo "CFG_$OPT_VAR"=\"$optVal\" >> $BUILDDIR$BLFS_ROOT/configuration
+    echo "CFG_$OPT_VAR"=\"$optVal\" >> $BUILDDIR$GLFS_ROOT/configuration
   else
-    echo "CFG_$OPT_VAR"=EMPTY >> $BUILDDIR$BLFS_ROOT/configuration
+    echo "CFG_$OPT_VAR"=EMPTY >> $BUILDDIR$GLFS_ROOT/configuration
   fi
 done
 
-# Generates the scripts for the blfs tools dependencies (in ./scripts)
-yes "yes" | $BUILDDIR$BLFS_ROOT/gen_pkg_book.sh        \
+# Generates the scripts for the glfs tools dependencies (in ./scripts)
+yes "yes" | $BUILDDIR$GLFS_ROOT/gen_pkg_book.sh        \
                     $BUILDDIR$TRACKING_DIR/instpkg.xml \
-                    $BUILDDIR$BLFS_ROOT
+                    $BUILDDIR$GLFS_ROOT
 
 # change ftp.gnu.org server in scripts
 for script in scripts/*
    do sed -i s@ftp.gnu.org@"$GNU_REPLACE"@ $script
 done
 # Move the scriptlets where they should be
-sudo rm -rf $BUILDDIR$BLFS_ROOT/scripts
-mv scripts $BUILDDIR$BLFS_ROOT
+sudo rm -rf $BUILDDIR$GLFS_ROOT/scripts
+mv scripts $BUILDDIR$GLFS_ROOT
 
 # Generates a list containing download and copying instructions for tarballs
-echo -e '#!/bin/bash\nset -e\n' > $BUILDDIR$BLFS_ROOT/download_script
+echo -e '#!/bin/bash\nset -e\n' > $BUILDDIR$GLFS_ROOT/download_script
 sed -n -e '/PACKAGE=/,/^fi/{/^fi/a\
 [ ! -f "$JH_SRC_ARCHIVE/$PACKAGE" ] && cp $PACKAGE $JH_SRC_ARCHIVE
 p}' \
@@ -181,8 +181,8 @@ p}' \
        -e '/URL=/,/^fi/{/^fi/a\
 [ ! -f "$JH_SRC_ARCHIVE/$BOOTPACKG" ] && cp $BOOTPACKG $JH_SRC_ARCHIVE
 p}' \
-    $BUILDDIR$BLFS_ROOT/scripts/* >> $BUILDDIR$BLFS_ROOT/download_script
-chmod u+x $BUILDDIR$BLFS_ROOT/download_script
+    $BUILDDIR$GLFS_ROOT/scripts/* >> $BUILDDIR$GLFS_ROOT/download_script
+chmod u+x $BUILDDIR$GLFS_ROOT/download_script
 
 # Downloads (or copy) to build_dir/sources
 pushd $BUILDDIR/sources
@@ -190,12 +190,12 @@ pushd $BUILDDIR/sources
 sudo find . -name unpacked -exec rm \{\} \;
 if [ "$GETPKG" = "y" ]; then
     JH_SRC_ARCHIVE=${SRC_ARCHIVE:-/dev/null}     \
-    $BUILDDIR$BLFS_ROOT/download_script
+    $BUILDDIR$GLFS_ROOT/download_script
 else # Save the download script in case the user wants to run it later
-    cp $BUILDDIR$BLFS_ROOT/download_script .
+    cp $BUILDDIR$GLFS_ROOT/download_script .
 fi
 popd
-rm -v $BUILDDIR$BLFS_ROOT/download_script
+rm -v $BUILDDIR$GLFS_ROOT/download_script
 
 # Suppresses unneeded parts of the scriptlets
 if [ "$DEP_LIBXSLT" = y ]; then
@@ -214,14 +214,14 @@ N
 ba
 :b
 d}' \
-      $BUILDDIR$BLFS_ROOT/scripts/*docbook-xsl
+      $BUILDDIR$GLFS_ROOT/scripts/*docbook-xsl
 fi
 if [ "$DEP_SUDO" = y ]; then
-  sed -i '/cat.*pam.d/i mkdir -p /etc/pam.d' $BUILDDIR$BLFS_ROOT/scripts/*sudo
+  sed -i '/cat.*pam.d/i mkdir -p /etc/pam.d' $BUILDDIR$GLFS_ROOT/scripts/*sudo
 fi
 # At last generates the build Makefile
-mkdir -p $BUILDDIR$BLFS_ROOT/work
-pushd $BUILDDIR$BLFS_ROOT/work
+mkdir -p $BUILDDIR$GLFS_ROOT/work
+pushd $BUILDDIR$GLFS_ROOT/work
 ../gen-makefile.sh
 # The generated Makefile updates the tracking file after each package
 # installation, using libxslt, which is not installed yet. So move
@@ -249,7 +249,7 @@ update: all
 		--stringparam version \$\$VERSION \\
 		-o track.tmp \\
 		../xsl/bump.xsl \$(TRACKING_FILE); \\
-	    sed -i 's@PACKDESC@$BLFS_ROOT/packdesc.dtd@' track.tmp; \\
+	    sed -i 's@PACKDESC@$GLFS_ROOT/packdesc.dtd@' track.tmp; \\
 	    xmllint --format --postvalid track.tmp > \$(TRACKING_FILE); \\
 	    rm track.tmp; \\
 	done; \\
@@ -259,7 +259,7 @@ update: all
 	    --stringparam version "\$\$VERSION" \\
 	    -o track.tmp \\
 	    ../xsl/bump.xsl \$(TRACKING_FILE); \\
-	sed -i 's@PACKDESC@$BLFS_ROOT/packdesc.dtd@' track.tmp; \\
+	sed -i 's@PACKDESC@$GLFS_ROOT/packdesc.dtd@' track.tmp; \\
 	xmllint --format --postvalid track.tmp > \$(TRACKING_FILE); \\
 	rm track.tmp; \\
 	for file in *-*; do \\
@@ -267,7 +267,7 @@ update: all
 		--stringparam package \$\${file##*z-} \\
 		-o track.tmp \\
 		../xsl/bump.xsl \$(TRACKING_FILE); \\
-	    sed -i 's@PACKDESC@$BLFS_ROOT/packdesc.dtd@' track.tmp; \\
+	    sed -i 's@PACKDESC@$GLFS_ROOT/packdesc.dtd@' track.tmp; \\
 	    xmllint --format --postvalid track.tmp > \$(TRACKING_FILE); \\
 	    rm track.tmp; \\
 	done

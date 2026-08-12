@@ -10,7 +10,7 @@
 # selected in the menu.
 # Usually, all LFS packages are supposed
 # to be installed, so you can put "A" in the tick box of LFS
-# packages. For BLFS packages, you'll have to select them
+# packages. For GLFS packages, you'll have to select them
 # individually, unless you are sure that all the packages in a
 # menu are installed, in which case you can put a "A" in the menu
 # tick box.

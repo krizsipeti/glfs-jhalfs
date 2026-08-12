@@ -214,10 +214,10 @@ inline_doc
       check_version "1.0.0"  "${wgetVer}"      "WGET"
       DOWNLOADER=wget
     else
-    # Stop here if requesting blfs tools.
-      if [ "$BLFS_TOOL" = y ]; then
+    # Stop here if requesting glfs tools.
+      if [ "$GLFS_TOOL" = y ]; then
         echo "${nl_}\"${RED}wget${OFF}\" ${BOLD}must be"
-        echo "installed on your system for using blfs tools"
+        echo "installed on your system for using glfs tools"
         exit 1
       fi
     # Then try curl

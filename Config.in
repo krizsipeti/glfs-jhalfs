@@ -13,25 +13,25 @@ menu "BOOK Settings"
         prompt "Choose BOOK"
         default BOOK_LFS_ANY
         help
-            Select whether you want to build LFS or install the BLFS tools
+            Select whether you want to build LFS or install the GLFS tools
 
         config    BOOK_LFS_ANY
             bool "Linux From Scratch"
             help
                 Set up the tools to build LFS, and optionally run the build
 
-        config    BOOK_BLFS
+        config    BOOK_GLFS
             bool "Beyond Linux From Scratch (see help)"
             help
                 if the LFS system has already been built, and you have not
-                installed the tools to build BLFS packages during that build,
+                installed the tools to build GLFS packages during that build,
                 install those tools now.
     endchoice
 
     choice
     prompt "Init system"
     default BOOK_LFS_SYSD if BOOK_LFS_ANY
-    default BLFS_SYSD if BOOK_BLFS
+    default GLFS_SYSD if BOOK_GLFS
 
       if BOOK_LFS_ANY
         config BOOK_LFS
@@ -44,28 +44,28 @@ menu "BOOK Settings"
         help
             Extract the systemd flavour of the LFS book
       endif
-      if BOOK_BLFS
-        config BLFS_SYSV
-        bool "BLFS SysV"
+      if BOOK_GLFS
+        config GLFS_SYSV
+        bool "GLFS SysV"
         help
-            Extract the SysV flavour of the BLFS book
+            Extract the SysV flavour of the GLFS book
 
-        config BLFS_SYSD
-        bool "BLFS systemd"
+        config GLFS_SYSD
+        bool "GLFS systemd"
         help
-            Extract the systemd flavour of the BLFS book
+            Extract the systemd flavour of the GLFS book
       endif
     endchoice
 
     config    INITSYS
         string
-        default "sysv"         if BOOK_LFS || BLFS_SYSV
-        default "systemd"      if BOOK_LFS_SYSD || BLFS_SYSD
+        default "sysv"         if BOOK_LFS || GLFS_SYSV
+        default "systemd"      if BOOK_LFS_SYSD || GLFS_SYSD
 
     config    RUN_ME
         string
         default "./jhalfs run" if BOOK_LFS || BOOK_LFS_SYSD
-        default "./install-blfs-tools.sh auto" if BOOK_BLFS
+        default "./install-glfs-tools.sh auto" if BOOK_GLFS
     #--- End BOOK/script
 
     #--- Book version
@@ -88,7 +88,7 @@ menu "BOOK Settings"
 
     config    COMMIT
         string    "Which point in git history?"
-        default    "trunk" if LFS_MULTILIB_NO || BOOK_BLFS
+        default    "trunk" if LFS_MULTILIB_NO || BOOK_GLFS
         default    "multilib" if ! LFS_MULTILIB_NO
         depends on    BRANCH
         help
@@ -171,18 +171,18 @@ menu "BOOK Settings"
             and renamed 'bootkernel-config'
             NOTE: this setting is required
 
-    #--- blfs-tool Support
-    config BLFS_TOOL
-        bool    "Add blfs-tool support"
+    #--- glfs-tool Support
+    config GLFS_TOOL
+        bool    "Add glfs-tool support"
         default    n
-        depends on !BOOK_BLFS
+        depends on !BOOK_GLFS
         help
             Activating this option will install additional packages needed
-            to use blfs tools after booting the new system.
-            The blfs-tool files will be installed under $BUILD_DIR/blfs_root
+            to use glfs tools after booting the new system.
+            The glfs-tool files will be installed under $BUILD_DIR/glfs_root
             (see below).
-            After booting the new xLFS system, but before using the blfs tools,
-            you should create a user account, move the /blfs_root directory
+            After booting the new xLFS system, but before using the glfs tools,
+            you should create a user account, move the /glfs_root directory
             to that user's home, and change its ownership to that of the user.
             Also, be sure to give the user read and write access on the
             $TRACKING_DIR directory and the files that it contains.
@@ -191,8 +191,8 @@ menu "BOOK Settings"
     config DUMMY # Avoid indenting the items below
     bool
 
-    if BLFS_TOOL
-        menu "blfs-tool dependencies"
+    if GLFS_TOOL
+        menu "glfs-tool dependencies"
 
             config    DEP_LIBXML
             bool    "libxml2 (required)"
@@ -237,77 +237,77 @@ menu "BOOK Settings"
         endmenu
 
         choice
-        prompt    "BLFS book version"
-        default    BLFS_BRANCH
+        prompt    "GLFS book version"
+        default    GLFS_BRANCH
 
-            config    BLFS_BRANCH
-            bool    "BLFS Branch (default trunk) or any commit"
+            config    GLFS_BRANCH
+            bool    "GLFS Branch (default trunk) or any commit"
             help
-                Use a BLFS book downloaded from the git repository, and
+                Use a GLFS book downloaded from the git repository, and
                 checked out at any commit (branch/tag/sha).
 
-            config    BLFS_WORKING_COPY
-            bool    "BLFS working copy"
+            config    GLFS_WORKING_COPY
+            bool    "GLFS working copy"
             help
-                Use a local working copy of the BLFS book.
+                Use a local working copy of the GLFS book.
         endchoice
 
-        config    BLFS_WC_LOCATION
-        string    "Location of the local BLFS working copy (mandatory)"
+        config    GLFS_WC_LOCATION
+        string    "Location of the local GLFS working copy (mandatory)"
         default    "**EDIT ME**"
-        depends on BLFS_WORKING_COPY
+        depends on GLFS_WORKING_COPY
         help
-            Full path to the BLFS book working copy
+            Full path to the GLFS book working copy
 
-        config    BLFS_COMMIT
-        string    "BLFS Book commit (branch/tag/sha)"
+        config    GLFS_COMMIT
+        string    "GLFS Book commit (branch/tag/sha)"
         default   "trunk"
-        depends on BLFS_BRANCH
+        depends on GLFS_BRANCH
         help
              Can be any branch, tag, or abbreviated (or not) commit sha.
     endif
-    #--- End blfs-tool Support
+    #--- End glfs-tool Support
 
-    #--- BLFS params (Used for installing the tools, either after a jhalfs run
+    #--- GLFS params (Used for installing the tools, either after a jhalfs run
     #    or directly)
-        config    BLFS_ROOT
+        config    GLFS_ROOT
         string "Root of the tools directory (see help)"
-        default "/blfs_root"
-        depends on BLFS_TOOL || BOOK_BLFS
+        default "/glfs_root"
+        depends on GLFS_TOOL || BOOK_GLFS
         help
             Path to the directory where all required files and scripts
             will be stored.
             
             This path must begin with a slash, and:
             - is relative to the user's HOME directory when installing the
-              blfs tools on an already existing LFS system.
+              glfs tools on an already existing LFS system.
             - is relative to the root of the build directory (`/' in chroot)
               when adding the tools after a jhalfs run
             
             CAUTION: this directory will be removed if it already exists.
 
-        config    BLFS_XML
-        string "BLFS sources directory (internal parameter)"
-        default "blfs-xml"
-        depends on BLFS_TOOL || BOOK_BLFS
+        config    GLFS_XML
+        string "GLFS sources directory (internal parameter)"
+        default "glfs-xml"
+        depends on GLFS_TOOL || BOOK_GLFS
         help
-            The directory name under $BLFS_ROOT where the BLFS
+            The directory name under $GLFS_ROOT where the GLFS
             book sources will be copied or checked out. Do not change that
             unless you know what you are doing...
 
         config    LFS_XML
         string "LFS sources directory (internal parameter)"
         default "lfs-xml"
-        depends on BLFS_TOOL || BOOK_BLFS
+        depends on GLFS_TOOL || BOOK_GLFS
         help
-            The directory name under $BLFS_ROOT where the LFS
+            The directory name under $GLFS_ROOT where the LFS
             book sources will be copied or checked out. Do not change that
             unless you know what you are doing...
 
         choice
         prompt    "LFS book version"
         default    LFS_BRANCH
-        depends on    BOOK_BLFS
+        depends on    BOOK_GLFS
 
             config    LFS_BRANCH
             bool     "LFS branch (default trunk) or any commit"
@@ -321,24 +321,24 @@ menu "BOOK Settings"
                 Use a local working copy of the LFS book.
         endchoice
 
-        config    BLFS_LFS_BOOK
+        config    GLFS_LFS_BOOK
         string    "Location of the local LFS working copy (mandatory)"
         default    "**EDIT ME**"
         depends on LFS_WORKING_COPY
         help
             Full path to the LFS book working copy"
 
-        config    BLFS_LFS_COMMIT
+        config    GLFS_LFS_COMMIT
         string    "LFS Book Commit (mandatory)"
         default   "trunk"
         depends on LFS_BRANCH
         help
             Any branch, tag or abbreviated (or not) commit sha.
-    # End of BLFS parameters
+    # End of GLFS parameters
 
     #--- Custom Tools support
     config CUSTOM_TOOLS
-        depends on !BOOK_BLFS
+        depends on !BOOK_GLFS
         bool    "Add custom tools support"
         default    n
         help
@@ -346,22 +346,22 @@ menu "BOOK Settings"
             will be installed after finished the xLFS system build.
     #--- End Custom Tools support
 
-    #--- This directory is needed for blfs tools installation and custom tools
+    #--- This directory is needed for glfs tools installation and custom tools
     #    As well.
     config    TRACKING_DIR
         string "Installed packages database directory"
-        default "/var/lib/jhalfs/BLFS"
-        depends on BOOK_BLFS || BLFS_TOOL || CUSTOM_TOOLS
+        default "/var/lib/jhalfs/GLFS"
+        depends on BOOK_GLFS || GLFS_TOOL || CUSTOM_TOOLS
         help
             Full path to the directory where the database of
             installed packages will be created.
             
-            If the blfs tools are installed on a running xLFS system,
+            If the glfs tools are installed on a running xLFS system,
             the user must have enough privileges to create this directory.
             It may be necessary to create the /var/lib/jhalfs directory as
             root, and make it writable by the user before running this tool.
             
-            If you are installing the blfs tools as part of an xLFS build
+            If you are installing the glfs tools as part of an xLFS build
             and/or using the customized scripts feature, you will
             need to fix this directory's permissions after booting
             the new system.
@@ -373,7 +373,7 @@ menu "BOOK Settings"
 endmenu
 
 menu "General Settings"
-depends on !BOOK_BLFS
+depends on !BOOK_GLFS
 
     #--- LFS User Account
 
@@ -479,7 +479,7 @@ depends on !BOOK_BLFS
 endmenu
 
 menu "Build Settings"
-depends on !BOOK_BLFS
+depends on !BOOK_GLFS
 
     #--- Parallelism
     menu "Parallelism settings"
@@ -672,7 +672,7 @@ depends on !BOOK_BLFS
 endmenu
 
 menu "System configuration"
-    depends on !BOOK_BLFS
+    depends on !BOOK_GLFS
 
     #--- FSTAB
     config    HAVE_FSTAB
@@ -866,7 +866,7 @@ menu "System configuration"
 endmenu        #--- System configuration
 
 menu "Advanced Features"
-depends on !BOOK_BLFS
+depends on !BOOK_GLFS
 
     #--- Optimizations
     config    CONFIG_OPTIMIZE
@@ -1019,7 +1019,7 @@ depends on !BOOK_BLFS
 endmenu
 
 config REBUILD_MAKEFILE
-#    depends on !BOOK_BLFS
+#    depends on !BOOK_GLFS
     bool "Rebuild the Makefile (see help)"
     default n
     help

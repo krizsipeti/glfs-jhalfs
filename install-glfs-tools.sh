@@ -3,24 +3,24 @@
 set -e
 
 : << inline_doc
-Installs a set-up to build BLFS packages.
+Installs a set-up to build GLFS packages.
 You can set these variables:
 TRACKING_DIR  : where the installed package file is kept.
-                (default /var/lib/jhalfs/BLFS)
+                (default /var/lib/jhalfs/GLFS)
 INITSYS       : which books do you want? 'sysv' or 'systemd' (default sysv)
-BLFS_ROOT     : where the installed tools will be installed, relative to $HOME.
-                Must start with a '/' (default /blfs_root)
-BLFS_COMMIT   : any commit (branch/tag/sha)
+GLFS_ROOT     : where the installed tools will be installed, relative to $HOME.
+                Must start with a '/' (default /glfs_root)
+GLFS_COMMIT   : any commit (branch/tag/sha)
                 (default trunk)
 LFS_COMMIT    : any commit (branch/tag/sha)
                 (default trunk)
 Examples:
-1 - If you plan to use the tools to build BLFS on top of LFS, but you did not
-use jhalfs, or forgot to include the jhalfs-blfs tools:
-(as root) mkdir -p /var/lib/jhalfs/BLFS && chown -R <user> /var/lib/jhalfs
-(as user) INITSYS=<your system> ./install-blfs-tools.sh
+1 - If you plan to use the tools to build GLFS on top of LFS, but you did not
+use jhalfs, or forgot to include the jhalfs-glfs tools:
+(as root) mkdir -p /var/lib/jhalfs/GLFS && chown -R <user> /var/lib/jhalfs
+(as user) INITSYS=<your system> ./install-glfs-tools.sh
 2 - To install with only user privileges (default to sysv):
-TRACKING_DIR=$HOME/blfs_root/trackdir ./install-blfs-tools.sh
+TRACKING_DIR=$HOME/glfs_root/trackdir ./install-glfs-tools.sh
 
 This script can also be called automatically after running make in this
 directory. The parameters will then be taken from the configuration file.
@@ -65,36 +65,36 @@ if [ "$1" = auto ]; then
   [[ $VERBOSITY > 0 ]] && echo "OK"
 fi
 
-if [ "$BOOK_BLFS" = y ]; then
+if [ "$BOOK_GLFS" = y ]; then
 ## Read variables and sanity checks
-  [[ "$BRANCH" = y ]] && BLFS_COMMIT=$COMMIT
-  [[ "$WORKING_COPY" = y ]] && BLFS_BOOK=$BOOK
+  [[ "$BRANCH" = y ]] && GLFS_COMMIT=$COMMIT
+  [[ "$WORKING_COPY" = y ]] && GLFS_BOOK=$BOOK
   [[ "$BOOK" = "**EDIT ME**" ]] &&
-    echo You have not set the BLFS working copy location && exit 1
-  [[ "$LFS_BRANCH" = y ]] && LFS_COMMIT=$BLFS_LFS_COMMIT
-  [[ "$LFS_WORKING_COPY" = y ]] && LFS_BOOK=$BLFS_LFS_BOOK
+    echo You have not set the GLFS working copy location && exit 1
+  [[ "$LFS_BRANCH" = y ]] && LFS_COMMIT=$GLFS_LFS_COMMIT
+  [[ "$LFS_WORKING_COPY" = y ]] && LFS_BOOK=$GLFS_LFS_BOOK
   [[ "$LFS_BOOK" = "**EDIT ME**" ]] &&
     echo You have not set the LFS working copy location && exit 1
 fi
 
 COMMON_DIR="common"
-# blfs-tool envars
-BLFS_TOOL='y'
+# glfs-tool envars
+GLFS_TOOL='y'
 BUILDDIR=$(cd ~;pwd)
-BLFS_ROOT="${BLFS_ROOT:=/blfs_root}"
-TRACKING_DIR="${TRACKING_DIR:=/var/lib/jhalfs/BLFS}"
+GLFS_ROOT="${GLFS_ROOT:=/glfs_root}"
+TRACKING_DIR="${TRACKING_DIR:=/var/lib/jhalfs/GLFS}"
 INITSYS="${INITSYS:=sysv}"
-BLFS_COMMIT=${BLFS_COMMIT:=trunk}
+GLFS_COMMIT=${GLFS_COMMIT:=trunk}
 LFS_COMMIT=${LFS_COMMIT:=trunk}
-BLFS_XML=${BLFS_XML:=blfs-xml}
+GLFS_XML=${GLFS_XML:=glfs-xml}
 LFS_XML=${LFS_XML:=lfs-xml}
 
 # Validate the configuration:
-PARAMS="BLFS_ROOT TRACKING_DIR INITSYS BLFS_XML LFS_XML"
+PARAMS="GLFS_ROOT TRACKING_DIR INITSYS GLFS_XML LFS_XML"
 if [ "$WORKING_COPY" = y ]; then
-  PARAMS="$PARAMS WORKING_COPY BLFS_BOOK"
+  PARAMS="$PARAMS WORKING_COPY GLFS_BOOK"
 else
-  PARAMS="$PARAMS BLFS_COMMIT"
+  PARAMS="$PARAMS GLFS_COMMIT"
 fi
 if [ "$LFS_WORKING_COPY" = y ]; then
   PARAMS="$PARAMS LFS_WORKING_COPY LFS_BOOK"
@@ -131,28 +131,28 @@ echo
 echo "${SD_BORDER}${nl_}"
 
 # Install the files
-[[ $VERBOSITY > 0 ]] && echo -n "Populating the ${BUILDDIR}${BLFS_ROOT} directory "
-[[ ! -d ${BUILDDIR}${BLFS_ROOT} ]] && mkdir -pv ${BUILDDIR}${BLFS_ROOT}
-rm -rf ${BUILDDIR}${BLFS_ROOT}/*
-cp -r BLFS/* ${BUILDDIR}${BLFS_ROOT}
-cp -r menu ${BUILDDIR}${BLFS_ROOT}
-cp $COMMON_DIR/progress_bar.sh ${BUILDDIR}${BLFS_ROOT}
-cp README.BLFS CHEATSHEET.BLFS ${BUILDDIR}${BLFS_ROOT}
+[[ $VERBOSITY > 0 ]] && echo -n "Populating the ${BUILDDIR}${GLFS_ROOT} directory "
+[[ ! -d ${BUILDDIR}${GLFS_ROOT} ]] && mkdir -pv ${BUILDDIR}${GLFS_ROOT}
+rm -rf ${BUILDDIR}${GLFS_ROOT}/*
+cp -r GLFS/* ${BUILDDIR}${GLFS_ROOT}
+cp -r menu ${BUILDDIR}${GLFS_ROOT}
+cp $COMMON_DIR/progress_bar.sh ${BUILDDIR}${GLFS_ROOT}
+cp README.GLFS CHEATSHEET.GLFS ${BUILDDIR}${GLFS_ROOT}
 [[ $VERBOSITY > 0 ]] && echo "... OK"
 
 # Clean-up
-[[ $VERBOSITY > 0 ]] && echo -n "Cleaning the ${BUILDDIR}${BLFS_ROOT} directory "
+[[ $VERBOSITY > 0 ]] && echo -n "Cleaning the ${BUILDDIR}${GLFS_ROOT} directory "
 # We do not want to keep an old version of the book:
-rm -rf ${BUILDDIR}${BLFS_ROOT}/$BLFS_XML
-rm -rf ${BUILDDIR}${BLFS_ROOT}/$LFS_XML
+rm -rf ${BUILDDIR}${GLFS_ROOT}/$GLFS_XML
+rm -rf ${BUILDDIR}${GLFS_ROOT}/$LFS_XML
 
 # Set some harcoded envars to their proper values
 sed -i s@tracking-dir@$TRACKING_DIR@ \
-    ${BUILDDIR}${BLFS_ROOT}/{Makefile,gen-makefile.sh,gen_pkg_book.sh}
+    ${BUILDDIR}${GLFS_ROOT}/{Makefile,gen-makefile.sh,gen_pkg_book.sh}
 
-# Fix menuconfig for BLFS
-pushd ${BUILDDIR}${BLFS_ROOT}/menu
-patch menuconfig.py ../blfs-menu.patch
+# Fix menuconfig for GLFS
+pushd ${BUILDDIR}${GLFS_ROOT}/menu
+patch menuconfig.py ../glfs-menu.patch
 popd
 
 # Ensures the tracking directory exists.
@@ -162,28 +162,28 @@ popd
 mkdir -p $TRACKING_DIR
 [[ $VERBOSITY > 0 ]] && echo "... OK"
 
-[[ -z "$BLFS_BOOK" ]] ||
-[[ $BLFS_BOOK = $BUILDDIR$BLFS_ROOT/$BLFS_XML ]] || {
-[[ $VERBOSITY > 0 ]] && echo -n "Retrieving BLFS working copy (may take some time) "
-cp -a $BLFS_BOOK $BUILDDIR$BLFS_ROOT/$BLFS_XML
+[[ -z "$GLFS_BOOK" ]] ||
+[[ $GLFS_BOOK = $BUILDDIR$GLFS_ROOT/$GLFS_XML ]] || {
+[[ $VERBOSITY > 0 ]] && echo -n "Retrieving GLFS working copy (may take some time) "
+cp -a $GLFS_BOOK $BUILDDIR$GLFS_ROOT/$GLFS_XML
 [[ $VERBOSITY > 0 ]] && echo "... OK"
 }
 
 [[ -z "$LFS_BOOK" ]] ||
-[[ $LFS_BOOK = $BUILDDIR$BLFS_ROOT/$LFS_XML ]] || {
+[[ $LFS_BOOK = $BUILDDIR$GLFS_ROOT/$LFS_XML ]] || {
 [[ $VERBOSITY > 0 ]] && echo -n "Retrieving the LFS working copy (may take some time) "
-cp -a $LFS_BOOK $BUILDDIR$BLFS_ROOT/$LFS_XML
+cp -a $LFS_BOOK $BUILDDIR$GLFS_ROOT/$LFS_XML
 [[ $VERBOSITY > 0 ]] && echo "... OK"
 }
 
-[[ $VERBOSITY > 0 ]] && echo "Initializing the BLFS tool directory "
-make -j1 -C $BUILDDIR$BLFS_ROOT \
+[[ $VERBOSITY > 0 ]] && echo "Initializing the GLFS tool directory "
+make -j1 -C $BUILDDIR$GLFS_ROOT \
      TRACKING_DIR=$TRACKING_DIR \
      REV=$INITSYS            \
-     LFS_XML=$BUILDDIR$BLFS_ROOT/$LFS_XML      \
+     LFS_XML=$BUILDDIR$GLFS_ROOT/$LFS_XML      \
      LFS-BRANCH=${LFS_COMMIT}                      \
-     BLFS_XML=$BUILDDIR$BLFS_ROOT/$BLFS_XML      \
-     BLFS-BRANCH=${BLFS_COMMIT}                    \
-     $BUILDDIR$BLFS_ROOT/packages.xml
+     GLFS_XML=$BUILDDIR$GLFS_ROOT/$GLFS_XML      \
+     GLFS-BRANCH=${GLFS_COMMIT}                    \
+     $BUILDDIR$GLFS_ROOT/packages.xml
 [[ $VERBOSITY > 0 ]] && echo "... OK"
 

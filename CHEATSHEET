@@ -1,7 +1,7 @@
 This file contains procedures to build LFS and install the jhalfs tools
-for building BLFS packages.
+for building GLFS packages.
 ==============================
-Procedure 1: Install blfs tools when building LFS
+Procedure 1: Install glfs tools when building LFS
 ==============================
 Stage 1: Host configuration
 ---------------
@@ -26,7 +26,7 @@ Step 2: as root:
 Step 3: as user:
   - Download the kernel to /sources, unpack it, run the configuration steps
     described in LFS Book section 10.3. If UEFI is needed, add the configuration
-    steps from BLFS book Chapter 5, section "Using GRUB to Set Up the Boot
+    steps from GLFS book Chapter 5, section "Using GRUB to Set Up the Boot
     Process with UEFI".
   - When you are done with configuration, copy .config:
   $ cp .config ../config-<version>
@@ -47,8 +47,8 @@ BOOK Settings --->
     (trunk) Which point in git history?
     Multilib (Standard LFS on i686 or amd64)  --->
     Build method (chroot)  --->
-[*] Add blfs-tool support
-    blfs-tool dependencies  --->
+[*] Add glfs-tool support
+    glfs-tool dependencies  --->
       [*] libxml2 (required)
       [*] libxslt (required)
       [*] DocBook XML DTD (required)
@@ -57,13 +57,13 @@ BOOK Settings --->
       [*] wget (recommended)
       [*] GPM (optional, see help)
       [*] GIT client (optional, see help)
-    BLFS book version (BLFS Branch (default trunk) or any commit)  --->
-(trunk) BLFS Book commit (branch/tag/sha) (NEW)
-(/blfs_root) Root of the tools directory (see help)
-(blfs-xml) BLFS sources directory (internal parameter)
+    GLFS book version (GLFS Branch (default trunk) or any commit)  --->
+(trunk) GLFS Book commit (branch/tag/sha) (NEW)
+(/glfs_root) Root of the tools directory (see help)
+(glfs-xml) GLFS sources directory (internal parameter)
 (lfs-xml) LFS sources directory (internal parameter)
 [*] Add custom tools support
-(/var/lib/jhalfs/BLFS) Installed packages database directory
+(/var/lib/jhalfs/GLFS) Installed packages database directory
 
 General Settings --->
 (lfs) Temporary user for chapters 4, 5, and 6 (should not exist)
@@ -151,7 +151,7 @@ step 7-bis: set up GRUB for UEFI
   - Become the unprivileged user:
   # su - <username>
   - Then run:
-  $ cd blfs_root
+  $ cd glfs_root
   $ make
     select:
 [*] Post LFS Configuration and Extra Software  --->
@@ -164,7 +164,7 @@ step 7-bis: set up GRUB for UEFI
   $ make
   - Wait for completion, then log out from user:
   $ exit
-  - Configure grub uefi as instructed in blfs chapter 5.
+  - Configure grub uefi as instructed in glfs chapter 5.
 
 step 8: end of procedure 1:
   - Exit chroot:
@@ -172,7 +172,7 @@ step 8: end of procedure 1:
   - Then reboot to LFS.
 
 ==============================
-Procedure 2: Install blfs tools after building LFS
+Procedure 2: Install glfs tools after building LFS
 ==============================
 Follow procedure 1 up to step 8, except you don't use 950-userconf, you change
 step 4, first menu:
@@ -183,15 +183,15 @@ BOOK Settings  --->
 (trunk) Which point in git history?
     Multilib (Standard LFS on i686 or amd64)  --->
     Build method (chroot)  --->
-[ ] Add blfs-tool support
+[ ] Add glfs-tool support
 [ ] Add custom tools support
 and you don't set a password for the unprivileged user, since it has not been
 created yet.
 
-Stage 4: installing BLFS building tools on a running LFS system
+Stage 4: installing GLFS building tools on a running LFS system
 step 9: As root on the LFS system:
   - Install the necessary dependencies for jhalfs (see the dependencies in
-    the menu "blfs-tools dependencies", above), following the BLFS book
+    the menu "glfs-tools dependencies", above), following the GLFS book
     by the method of your choice (in chroot, using ssh after installing openssh,
     ... )
   - Create an unprivileged user
@@ -201,26 +201,26 @@ step 9: As root on the LFS system:
   $ git clone https://git.linuxfromscratch.org/jhalfs.git
   $ cd jhalfs
   - Prepare the system:
-  $ sudo mkdir -p /var/lib/jhalfs/BLFS
-  $ sudo chown <username>:<username> /var/lib/jhalfs/BLFS
+  $ sudo mkdir -p /var/lib/jhalfs/GLFS
+  $ sudo chown <username>:<username> /var/lib/jhalfs/GLFS
 
-step 10: install the BLFS tools: run
+step 10: install the GLFS tools: run
   $ make
   - Fill in the menu:
 BOOK Settings  --->
     Choose BOOK (Beyond Linux From Scratch (see help))  --->
-    Init system (BLFS SysV/BLFS systemd)  --->
+    Init system (GLFS SysV/GLFS systemd)  --->
     XML Source of Book (retrieved from git repository)  --->
 (trunk) Which point in git history? (NEW)
-(/blfs_root) Root of the tools directory (see help) (NEW)
-(blfs-xml) BLFS sources directory (internal parameter) (NEW)
+(/glfs_root) Root of the tools directory (see help) (NEW)
+(glfs-xml) GLFS sources directory (internal parameter) (NEW)
 (lfs-xml) LFS sources directory (internal parameter) (NEW)
     LFS book version (LFS branch (default trunk) or any commit)  --->
 (trunk) LFS Book Commit (mandatory) (NEW)
-(/var/lib/jhalfs/BLFS) Installed packages database directory (NEW)
+(/var/lib/jhalfs/GLFS) Installed packages database directory (NEW)
   - Exit, wait for completion.
 
-step 11: set up the BLFS tools: change to ~/blfs_root, and run
+step 11: set up the GLFS tools: change to ~/glfs_root, and run
 "./update-installed.sh"
 select in the menu the packages you have installed (note: select all the LFS
 packages with a <A>). Check the versions of installed packages are the right

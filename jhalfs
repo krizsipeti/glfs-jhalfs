@@ -242,22 +242,22 @@ simple_message "Checking tools required for jhalfs${nl_}"
 check_alfs_tools
 simple_message "${SD_BORDER}${nl_}"
 
-# blfs-tool envars
-BLFS_TOOL=${BLFS_TOOL:-n}
-if [[ "${BLFS_TOOL}" = "y" ]] ; then
+# glfs-tool envars
+GLFS_TOOL=${GLFS_TOOL:-n}
+if [[ "${GLFS_TOOL}" = "y" ]] ; then
 #not needed now that the check is in alfs_tools
-#  simple_message 'Checking supplementary tools for installing BLFS'
-#  check_blfs_tools
+#  simple_message 'Checking supplementary tools for installing GLFS'
+#  check_glfs_tools
   simple_message "${SD_BORDER}${nl_}"
-  BLFS_BRANCH=${BLFS_BRANCH:-n}
-  BLFS_WORKING_COPY=${BLFS_WORKING_COPY:-n}
-  if [[ "${BLFS_WORKING_COPY}" = "y" ]] &&
-     [[ ! -d "$BLFS_WC_LOCATION/postlfs" ]] ; then
-      echo " BLFS tools: This is not a working copy: $BLFS_WC_LOCATION."
+  GLFS_BRANCH=${GLFS_BRANCH:-n}
+  GLFS_WORKING_COPY=${GLFS_WORKING_COPY:-n}
+  if [[ "${GLFS_WORKING_COPY}" = "y" ]] &&
+     [[ ! -d "$GLFS_WC_LOCATION/postlfs" ]] ; then
+      echo " GLFS tools: This is not a working copy: $GLFS_WC_LOCATION."
       echo " Please rerun make and fix the configuration."
       exit 2
   fi
-  load_file "${COMMON_DIR}/libs/func_install_blfs"
+  load_file "${COMMON_DIR}/libs/func_install_glfs"
 fi
 
 ###################################
@@ -380,16 +380,16 @@ if [[ "$REBUILD_MAKEFILE" = "n" ]] ; then
 
 # Download or updates the book source
 # Note that all customization to $JHALFSDIR have to be done before this.
-# But the LFS book is needed for BLFS tools.
+# But the LFS book is needed for GLFS tools.
   get_book
   extract_commands
   echo "${SD_BORDER}${nl_}"
   cd "$CWD" # the functions above change directory
 
-# Install blfs-tool, if requested.
-  if [[ "${BLFS_TOOL}" = "y" ]] ; then
-    echo Installing BLFS book and tools
-    install_blfs_tools 2>&1 | tee -a "$LOGDIR/$LOG"
+# Install glfs-tool, if requested.
+  if [[ "${GLFS_TOOL}" = "y" ]] ; then
+    echo Installing GLFS book and tools
+    install_glfs_tools 2>&1 | tee -a "$LOGDIR/$LOG"
     [[ ${PIPESTATUS[0]} != 0 ]] && exit 1
   fi
 

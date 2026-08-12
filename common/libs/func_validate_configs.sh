@@ -27,7 +27,7 @@ inline_doc
   local -r ADVANCED_common="REPORT REBUILD_MAKEFILE"
 
   # BOOK Settings by book
-  local -r   LFS_book="$BOOK_common INITSYS BLFS_TOOL"
+  local -r   LFS_book="$BOOK_common INITSYS GLFS_TOOL"
 
   # Build Settings by book
   local -r   LFS_build="$BUILD_chroot NCURSES5 $BUILD_common KEEPDIR TEST_MISMATCH PKGMNGT FULL_LOCALE WRAP_INSTALL"
@@ -37,11 +37,11 @@ inline_doc
 
   # Full list of books settings
   local -r   lfs_PARAM_LIST="$LFS_book   $GENERAL_common $LFS_build $LFS_system  $ADVANCED_chroot ALL_CORES CPUSET N_PARALLEL REALSBU SAVE_CH5 $ADVANCED_common"
-#  local -r  blfs_PARAM_LIST="BRANCH_ID BLFS_ROOT BLFS_XML TRACKING_DIR"
+#  local -r  glfs_PARAM_LIST="BRANCH_ID GLFS_ROOT GLFS_XML TRACKING_DIR"
 
   # Additional variables
-  local -r blfs_tool_PARAM_LIST="\
-     BLFS_COMMIT BLFS_ROOT BLFS_XML TRACKING_DIR \
+  local -r glfs_tool_PARAM_LIST="\
+     GLFS_COMMIT GLFS_ROOT GLFS_XML TRACKING_DIR \
      DEP_LIBXML DEP_LIBXSLT DEP_DBXML DEP_LYNX DEP_SUDO DEP_WGET \
      DEP_GIT DEP_GPM"
   local -r custom_tool_PARAM_LIST="TRACKING_DIR"
@@ -210,14 +210,14 @@ inline_doc
     esac
   done
 
-  if [[ "${BLFS_TOOL}" = "y" ]] ; then
-    echo "${nl_}    ${BLUE}blfs-tool settings${OFF}"
-    for config_param in ${blfs_tool_PARAM_LIST}; do
+  if [[ "${GLFS_TOOL}" = "y" ]] ; then
+    echo "${nl_}    ${BLUE}glfs-tool settings${OFF}"
+    for config_param in ${glfs_tool_PARAM_LIST}; do
       echo -e "`eval echo $PARAM_VALS`"
     done
   fi
 
-  if [[ "${CUSTOM_TOOLS}" = "y" ]] && [[ "${BLFS_TOOL}" = "n" ]]  ; then
+  if [[ "${CUSTOM_TOOLS}" = "y" ]] && [[ "${GLFS_TOOL}" = "n" ]]  ; then
     for config_param in ${custom_tool_PARAM_LIST}; do
       echo -e "`eval echo $PARAM_VALS`"
     done

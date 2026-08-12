@@ -85,14 +85,14 @@ new Makefile based on the changes you made to the build scripts.
 
        ADDING POST-SYSTEM BUILD CONFIGURATION FILES AND EXTRA PACKAGES
 
-  The installation of BLFS packages is handled via blfs-tool and activated
-when you select the appropriate menu option. See README and README.BLFS for
+  The installation of GLFS packages is handled via glfs-tool and activated
+when you select the appropriate menu option. See README and README.GLFS for
 more info.
 
   The feature described below was added so users could install remaining
 configuration files, build the packages necessary to access the Internet
 or to support specific hardware, or to install basic utilities that are
-needed from the beginning, and was not intended to replace the BLFS
+needed from the beginning, and was not intended to replace the GLFS
 install system.
 
   LAYOUT
@@ -116,7 +116,7 @@ configuration file which enables/disables the inclusion of custom scripts.
        is the order number and PKG is the name of the package. The file naming
        format is important as it defines the build order. The example shown
        below has an order number 950 and log files will list in alphabetical
-       order in the /logs directory after blfs-tools scripts.
+       order in the /logs directory after glfs-tools scripts.
     The simplest method is to copy the template file into the config directory
     and rename it.
 
@@ -127,7 +127,7 @@ configuration file which enables/disables the inclusion of custom scripts.
        PATCH1="http://patch-host/patch-path xxxxxxx..."
 
   3. Build commands
-       If the package you want to include is found in the BLFS
+       If the package you want to include is found in the GLFS
        book then you only need to copy/paste the commands between the xEOFx
        text, otherwise you will need to define the commands yourself.
      NOTE::: This script you just created is not usable directly but contains
@@ -141,10 +141,10 @@ configuration file which enables/disables the inclusion of custom scripts.
            950-glib
            951-mc
 
-  5. A config file for BLFS-bootscripts is already created as 999-blfs_bootscripts.
+  5. A config file for GLFS-bootscripts is already created as 999-glfs_bootscripts.
      If a package requires a bootscript to be installed add the cmd to this
      file and NOT in the package script. The gpm script is included as an
-     example of patch file and the need for a blfs bootscript.
+     example of patch file and the need for a glfs bootscript.
 
 
   EXAMPLES
@@ -173,7 +173,7 @@ for i in PATCH{1..10}; do
 done
   # Patches are named PATCH[1..10]
   # This information is used to download the patch only
-PATCH1="http://www.linuxfromscratch.org/patches/blfs/svn/glib-1.2.10-gcc34-1.patch 0077a1cce5e8a2231ac5a9b08c6263ba"
+PATCH1="http://www.linuxfromscratch.org/patches/glfs/svn/glib-1.2.10-gcc34-1.patch 0077a1cce5e8a2231ac5a9b08c6263ba"
 
 
   # NOTE::
@@ -203,8 +203,8 @@ MD5="2c63e827d755527950d9d13fe3d87692"
 for i in PATCH{1..10}; do
    unset $i
 done
-PATCH1=" http://www.linuxfromscratch.org/patches/blfs/svn/gpm-1.20.1-segfault-1.patch"
-PATCH2=" http://www.linuxfromscratch.org/patches/blfs/svn/gpm-1.20.1-silent-1.patch"
+PATCH1=" http://www.linuxfromscratch.org/patches/glfs/svn/gpm-1.20.1-segfault-1.patch"
+PATCH2=" http://www.linuxfromscratch.org/patches/glfs/svn/gpm-1.20.1-silent-1.patch"
 
 
 ( cat << "xEOFx"
@@ -219,7 +219,7 @@ cp -v conf/gpm-root.conf /etc &&
 ldconfig
 
 # The normal cmd to install the boot script for gpm
-# --- PUT THIS CMD INSIDE 999-blfs_bootscripts
+# --- PUT THIS CMD INSIDE 999-glfs_bootscripts
 #make install-gpm
 
 cat > /etc/sysconfig/mouse << "EOF"

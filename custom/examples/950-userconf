@@ -1,4 +1,4 @@
-# This is a template for configuring the BLFS tools for a regular
+# This is a template for configuring the GLFS tools for a regular
 # user, after installing LFS. Edit and replace the fields between angle
 # brackets <..>
 #
@@ -17,14 +17,14 @@ PATCH1=""
 # Replace <user info> with anything qualifying the user (usually firstname and
 # lastname), and <username> with the login name of the user.
 useradd -m -c '<user info>' <username>
-mv /blfs_root /home/<username>
-chown -R <username>:<username> /home/<username>/blfs_root
-chown -R <username>:<username> /var/lib/jhalfs/BLFS
+mv /glfs_root /home/<username>
+chown -R <username>:<username> /home/<username>/glfs_root
+chown -R <username>:<username> /var/lib/jhalfs/GLFS
 chown -R <username>:<username> /sources
-sed -i "s@/blfs_root@/home/<username>&@" /home/<username>/blfs_root/configuration
-sed -i "/SUDO/s/.*/SUDO=y/" /home/<username>/blfs_root/configuration
-sed -i "s@/blfs_root@/home/<username>&@" /home/<username>/blfs_root/packages.xml
-sed -i "s@/blfs_root@/home/<username>&@" /var/lib/jhalfs/BLFS/instpkg.xml
+sed -i "s@/glfs_root@/home/<username>&@" /home/<username>/glfs_root/configuration
+sed -i "/SUDO/s/.*/SUDO=y/" /home/<username>/glfs_root/configuration
+sed -i "s@/glfs_root@/home/<username>&@" /home/<username>/glfs_root/packages.xml
+sed -i "s@/glfs_root@/home/<username>&@" /var/lib/jhalfs/GLFS/instpkg.xml
 echo <username> ALL=\(ALL:ALL\) NOPASSWD: ALL >/etc/sudoers.d/10-<username>
 chmod o-rw /etc/sudoers.d/10-<username>
 xEOFx

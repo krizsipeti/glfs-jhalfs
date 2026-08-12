@@ -15,8 +15,8 @@
       - README (this file): instructions to use the LFS book. This should be
         enough if you just want to build a base system as per the LFS book. It
         is also a required reading for all the other projects.
-      - README.BLFS: instructions to install an automated build infrastructure
-        for the BLFS book. There are two ways to do so: (i) install the
+      - README.GLFS: instructions to install an automated build infrastructure
+        for the GLFS book. There are two ways to do so: (i) install the
         tools at the end of an LFS build, or
         (ii) install the tools on an already running system. Both methods are
         described in that file.
@@ -33,7 +33,7 @@
 
       And for the impatient: step by step procedures are given in CHEATSHEET.
    Those procedures bring the user up to a full LFS build and installation of
-   tools for building BLFS packages. But it should be obvious to remove
+   tools for building GLFS packages. But it should be obvious to remove
    sûrious steps for just building LFS.
    
 
@@ -97,7 +97,7 @@
       configuration, this file has to be prepared before running the menu.
       You can copy-paste the file from the "Creating the /etc/fstab File"
       page, then edit to suit the future lfs system layout, then save the
-      file. A convenient location and name is /usr/src/fstablfs.
+      file. A convenient location and name is /usr/src/fstaglfs.
 
          At a more advanced level, you may want to supply custom commands
       to be run at the end of LFS build. Scripts containing those commands
@@ -125,10 +125,10 @@
 
       Choose BOOK: You have two choices: "Linux from scratch" or
       "Beyond Linux From Scratch (see help)"
-         The BLFS part is described in README.BLFS
+         The GLFS part is described in README.GLFS
 
       Init system: You have two choices: "LFS SysV" or "LFS systemd" (or
-      same with BLFS if you have chosen it above)
+      same with GLFS if you have chosen it above)
          Allows to choose between the two flavours of the books.
 
       XML source of the Book: Two choices: "retrieved from git repository" or
@@ -155,10 +155,10 @@
       Build method: two choices: chroot (as in book), boot
          Presently, the "boot" method is not implemented, so keep the default.
 
-      Add blfs-tools support (see README.BLFS)
-         This will install the blfs tools onto the newly built system. It
-      is not the same thing as choosing the BLFS book in the menu, which
-      will install the blfs tools on the currently running system.
+      Add glfs-tools support (see README.GLFS)
+         This will install the glfs tools onto the newly built system. It
+      is not the same thing as choosing the GLFS book in the menu, which
+      will install the glfs tools on the currently running system.
 
       Add custom tools support (see README.CUSTOM)
 
@@ -322,7 +322,7 @@
 
 6. LAYOUT::
 
-        /BLFS/* (see README.BLFS)
+        /GLFS/* (see README.GLFS)
 
         /LFS/master.sh
             /lfs.xsl
@@ -369,11 +369,11 @@
                 /packInstall.sh.template
 
         CHEATSHEET
-        CHEATSHEET.BLFS
+        CHEATSHEET.GLFS
         FUNCTION_LIST
         LICENSE
         README
-        README.BLFS
+        README.GLFS
         README.CUSTOM
         README.PACKAGE_MANAGEMENT
         TODO
@@ -407,7 +407,7 @@
                 ...
             FHS dir structure
                 ...
-            blfs_root   (files to use blfs-tool if selected to install it)
+            glfs_root   (files to use glfs-tool if selected to install it)
 
     Q. "What is the function of the SRC_ARCHIVE variable?"
     A. When jhalfs runs and packages download was selected, it creates a local

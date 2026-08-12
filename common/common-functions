@@ -82,9 +82,9 @@ if [ "${CLEAN}" = "y" ]; then
       sudo rm -rf $BUILDDIR/{bin,boot,dev,etc,home,lib{,64,32,x32},media,mnt,run}
       sudo rm -rf $BUILDDIR/{opt,root,sbin,srv,tmp,tools,cross-tools,usr,var,.cache}
       echo "done"
-      if [[ "${BLFS_TOOL}" = "y" ]] ; then
-        echo -n "Cleaning $BUILDDIR/$BLFS_ROOT ..."
-        sudo rm -rf $BUILDDIR/$BLFS_ROOT
+      if [[ "${GLFS_TOOL}" = "y" ]] ; then
+        echo -n "Cleaning $BUILDDIR/$GLFS_ROOT ..."
+        sudo rm -rf $BUILDDIR/$GLFS_ROOT
         echo "done"
       fi
       echo -n "Cleaning $JHALFSDIR ..."

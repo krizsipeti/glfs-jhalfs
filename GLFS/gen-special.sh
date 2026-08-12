@@ -21,18 +21,18 @@
 # $3 contains the name of the book sources directory
 #-------------------------------------------------------------------------
 
-BLFS_XML=$1
-if ! test -f ${BLFS_XML}; then
-  echo File \`${BLFS_XML}\' does not exist
+GLFS_XML=$1
+if ! test -f ${GLFS_XML}; then
+  echo File \`${GLFS_XML}\' does not exist
   exit 1
 fi
 SPECIAL_FILE=$2
 if test -z "${SPECIAL_FILE}"; then SPECIAL_FILE=specialCases.xsl;fi
-BLFS_DIR=$3
-if test -z "${BLFS_DIR}"; then BLFS_DIR=$(cd $(dirname ${BLFS_XML})/.. ; pwd);fi
+GLFS_DIR=$3
+if test -z "${GLFS_DIR}"; then GLFS_DIR=$(cd $(dirname ${GLFS_XML})/.. ; pwd);fi
 
 # Packages whose version does not begin with a number
-EXCEPTIONS=$(grep 'ENTITY.*version[ ]*"[^0-9"&.].*[0-9]' ${BLFS_DIR}/packages.ent |
+EXCEPTIONS=$(grep 'ENTITY.*version[ ]*"[^0-9"&.].*[0-9]' ${GLFS_DIR}/packages.ent |
              sed 's@^[^"]*"\([^"]*\)".*@\1@')
 
 # Non-versioned packages:
@@ -65,11 +65,11 @@ for nv_id in $NV_LIST; do
 # because the DTD needs a version tag.
   DUM_VER=1.0.0
   if [ $nv_id = kf6-intro ]; then
-    DUM_VER=$(grep kf6-version $BLFS_DIR/packages.ent | \
+    DUM_VER=$(grep kf6-version $GLFS_DIR/packages.ent | \
               sed 's/[^"]*"\([^"]*\).*/\1/')
   fi
   if [ $nv_id = tex-path ]; then
-    DUM_VER=$(grep texlive-year $BLFS_DIR/packages.ent | \
+    DUM_VER=$(grep texlive-year $GLFS_DIR/packages.ent | \
               sed 's/[^"]*"\([^"]*\).*/\1/')
   fi
   cat >>$SPECIAL_FILE << EOF
@@ -101,9 +101,8 @@ EOF
 done
 
 # Taking packages contained in pages installing several packages (x7* except
-# x7driver, xcb-utilities, kf6-frameworks, and plasma-all), as versionned
-# modules. We also write a dependency expansion when a dep is of the form
-# xorg7-something or xcb-utils or kf6-frameworks or plasma-build.
+# x7driver, xcb-utilities), as versionned modules. We also write a dependency
+# expansion when a dep is of the form xorg7-something or xcb-utils.
 # Since that is another
 # template, we need a temporary file, which we shall concatenate at the end
 cat >tmpfile << EOF
@@ -113,10 +112,9 @@ cat >tmpfile << EOF
     <xsl:param name="build"/>
     <xsl:choose>
 EOF
-for file in $(ls ${BLFS_DIR}/x/installing/x7* | grep -v x7driver) \
-	    ${BLFS_DIR}/kde/kf6/kf6-frameworks.xml                \
-            ${BLFS_DIR}/kde/plasma/plasma-all.xml                \
-            ${BLFS_DIR}/x/installing/xcb-utilities.xml; do
+for file in $(ls ${GLFS_DIR}/core/dps/x/x7* | grep -v x7driver) \
+	    ${GLFS_DIR}/core/dps/basicx/x/x7lib.xml                \
+            ${GLFS_DIR}/core/dps/basicx/x/xcb-utils.xml; do
   id=$(grep xreflabel $file | sed 's@.*id="\([^"]*\).*@\1@')
   cat >>$SPECIAL_FILE << EOF
     <xsl:when test="@id='$id'">
@@ -139,9 +137,9 @@ EOF
 # we need also to remove lines beginning with #.
 # Note that only xorg pages have '&' in them. So for kde
 # pages, what is extracted it the full tarball name.
-  list_cat="$(sed -n '/>cat.*\.\(md5\|dat\)/,/EOF</p' $file | \
+  list_cat="$(sed -n '/>cat.*\-list/,/EOF</p' $file | \
               grep -v '>cat\|EOF<\|#' | \
-              awk '{ print $NF }' | sed 's/-&.*//')"
+              awk '{ print $NF }' | sed -e 's/-&.*//' -e 's/<[^>]*>//g')"
 
   precpack=NONE
   for pack in $list_cat; do
@@ -277,7 +275,7 @@ EOF
 done
 
 for ver_ent in $EXCEPTIONS; do
-  id=$(grep 'xreflabel=".*'$ver_ent $BLFS_XML | sed 's@.*id="\([^"]*\)".*@\1@')
+  id=$(grep 'xreflabel=".*'$ver_ent $GLFS_XML | sed 's@.*id="\([^"]*\)".*@\1@')
   [[ -z $id ]] && continue
   cat >>$SPECIAL_FILE << EOF
     <xsl:when test="@id='$id'">

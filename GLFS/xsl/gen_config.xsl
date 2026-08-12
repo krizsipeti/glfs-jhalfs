@@ -84,8 +84,8 @@ menu    "Build settings"
 
         config  PACK_INSTALL
             string     "Location of the packInstall.sh script"
-            default    "/blfs_root/packInstall.sh" if !SUDO
-            default    "$HOME/blfs_root/packInstall.sh" if SUDO
+            default    "/glfs_root/packInstall.sh" if !SUDO
+            default    "$HOME/glfs_root/packInstall.sh" if SUDO
             depends on WRAP_INSTALL
             help
                 This script is needed for the proper operation of the
@@ -121,7 +121,7 @@ menu    "Build settings"
         installed (as usual)
       - Generate a stript that:
         + removes all unneeded packages using porg
-          (at this point the blfs_tools cannot be used anymore,
+          (at this point the glfs_tools cannot be used anymore,
           and your system may be non functional, so use a console
           for that, not a graphical environment)
         + installs the package

@@ -5,7 +5,7 @@
     extension-element-prefixes="exsl"
     version="1.0">
 
-<!-- XSLT stylesheet to create shell scripts from "linear build" BLFS books. -->
+<!-- XSLT stylesheet to create shell scripts from "linear build" GLFS books. -->
 
 <!-- parameters and global variables -->
   <!-- Check whether the book is sysv or systemd -->
@@ -23,7 +23,7 @@
   <!-- Wrap "root" commands inside a wrapper function, allowing
        "porg style" package management -->
   <xsl:param name="wrap-install" select="'n'"/>
-  <xsl:param name="pack-install" select="'$HOME/blfs_root/packInstall.sh'"/>
+  <xsl:param name="pack-install" select="'$HOME/glfs_root/packInstall.sh'"/>
 
   <!-- list of packages needing stats -->
   <xsl:param name="list-stat" select="''"/>
@@ -671,7 +671,7 @@ EOF
     <xsl:param name="bootpkg" select="'bootscripts'"/>
     <xsl:param name="url" select="''"/>
     <xsl:text>
-BOOTPKG_DIR=blfs-</xsl:text>
+BOOTPKG_DIR=glfs-</xsl:text>
     <xsl:copy-of select="$bootpkg"/>
     <xsl:text>
 

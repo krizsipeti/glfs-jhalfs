@@ -5,7 +5,7 @@
 # This is a set of (recursive) functions for manipulating a dependency graph. #
 # We use algorithms and definitions from chapter 4 (mainly section 4.2) of    #
 # https://algs4.cs.princeton.edu/. The graph we manipulate is the directed    #
-# graph of the dependencies: nodes are packages in the BLFS book. A node A is #
+# graph of the dependencies: nodes are packages in the GLFS book. A node A is #
 # connected to a node B if package A depends on B. A topological order (rev-  #
 # erted) is exactly what we want for a build order. But a topological order   #
 # only exists if the graph is acyclic. We'll therefore have to remove cycles. #

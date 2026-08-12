@@ -17,7 +17,7 @@ BY    : Pierre Labastie (work in progress)
 2. OVERVIEW OF THE SYSTEM:
 
       For now, package management is only available for LFS. The `porg style'
-  (see below) package management has been ported to BLFS, but not the distro
+  (see below) package management has been ported to GLFS, but not the distro
   style one (the book layout makes it rather difficult).
 
       This tool comes in two flavours:

@@ -20,7 +20,7 @@ MENU             = $(TOPDIR)/menu
 # Those directories and files will be created and populated by make:
 # directory of the book sources:
 LFS_XML          = $(TOPDIR)/lfs-xml
-BLFS_XML         = $(TOPDIR)/blfs-xml
+GLFS_XML         = $(TOPDIR)/glfs-xml
 # contains the REV used in the preceding call:
 REVFILE          = $(TOPDIR)/revision
 # the list of packages:
@@ -33,9 +33,9 @@ CONFIG_OUT       = $(TOPDIR)/configuration
 BOOK_XML         = $(TOPDIR)/book.xml
 
 LFSTMP           = $(LFS_XML)/tmp
-RENDERTMP        = $(BLFS_XML)/tmp
+RENDERTMP        = $(GLFS_XML)/tmp
 LFS_FULL         = $(LFSTMP)/lfs-full.xml
-BLFS_FULL        = $(RENDERTMP)/blfs-full.xml
+GLFS_FULL        = $(RENDERTMP)/glfs-full.xml
 
 # The right-hand side is updated by jhalfs:
 # Where the tracking file resides:
@@ -57,20 +57,20 @@ endef
 # Git locations and branches
 LFS-GIT = https://git.linuxfromscratch.org/lfs.git
 LFS-BRANCH = trunk
-GIT = https://git.linuxfromscratch.org/blfs.git
-BLFS-BRANCH = trunk
+GIT = https://github.com/glfs-book/glfs
+GLFS-BRANCH = trunk
 
 ALLXML := $(filter-out $(RENDERTMP)/%, \
-              $(shell if [ -d $(BLFS_XML) ]; then \
-                        find $(BLFS_XML) -name \*.xml; \
+              $(shell if [ -d $(GLFS_XML) ]; then \
+                        find $(GLFS_XML) -name \*.xml; \
                       fi))
 ALLXMLLFS:= $(filter-out $(LFSTMP)/%, \
               $(shell if [ -d $(LFS_XML) ]; then \
                         find $(LFS_XML) -name \*.xml; \
                       fi))
 ALLXSL := $(filter-out $(RENDERTMP)/%, \
-              $(shell if [ -d $(BLFS_XML) ]; then \
-                        find $(BLFS_XML) -name \*.xsl; \
+              $(shell if [ -d $(GLFS_XML) ]; then \
+                        find $(GLFS_XML) -name \*.xsl; \
                       fi))
 ALLXSLLFS := $(filter-out $(LFSTMP)/%, \
               $(shell if [ -d $(LFS_XML) ]; then \
@@ -95,7 +95,7 @@ ifneq ($(REV),sysv)
 endif
 
 $(BOOK_XML): $(CONFIG_OUT)
-	$(Q)$(TOPDIR)/gen_pkg_book.sh $(TRACKFILE) $(TOPDIR) $(BLFS_FULL) $(LFS_FULL)
+	$(Q)$(TOPDIR)/gen_pkg_book.sh $(TRACKFILE) $(TOPDIR) $(GLFS_FULL) $(LFS_FULL)
 
 $(CONFIG_OUT): $(CONFIG_CONFIG_IN)
 	$(Q)CONFIG_="" KCONFIG_CONFIG=configuration \
@@ -107,7 +107,7 @@ $(CONFIG_CONFIG_IN): $(PACK_LIST) $(XSLDIR)/gen_config.xsl
 $(PACK_LIST): $(XSLDIR)/gen_pkg_list.xsl $(XSLDIR)/specialCases.xsl $(TRACKFILE) $(LFS_FULL)
 	$(Q)xsltproc --stringparam installed-packages $(TRACKFILE) \
 	--stringparam lfs-full $(LFS_FULL) \
-	-o $@.tmp $(XSLDIR)/gen_pkg_list.xsl $(BLFS_FULL)
+	-o $@.tmp $(XSLDIR)/gen_pkg_list.xsl $(GLFS_FULL)
 	$(Q)xmllint --postvalid --format -o $@ $@.tmp
 	$(Q)rm $@.tmp
 
@@ -140,11 +140,11 @@ $(TRACKING_DIR):
 	@echo Creating $(TRACKING_DIR)
 	$(Q)mkdir -p $@
 
-$(XSLDIR)/specialCases.xsl: $(TOPDIR)/gen-special.sh $(BLFS_FULL)
-	$(Q)$(TOPDIR)/gen-special.sh $(BLFS_FULL) $@
+$(XSLDIR)/specialCases.xsl: $(TOPDIR)/gen-special.sh $(GLFS_FULL)
+	$(Q)$(TOPDIR)/gen-special.sh $(GLFS_FULL) $@
 
 ifneq ($(REV),$(REV1))
-$(BLFS_FULL): FORCE
+$(GLFS_FULL): FORCE
 $(LFS_FULL): FORCE
 endif
 $(LFS_FULL): $(LFS_XML) $(LFS_XML)/general.ent $(ALLXMLLFS) $(ALLXSLLFS)
@@ -168,28 +168,28 @@ $(LFS_FULL): $(LFS_XML) $(LFS_XML)/general.ent $(ALLXMLLFS) $(ALLXSLLFS)
 	$(Q)cd $(LFS_XML) && ./aux-file-data.sh $@
 	$(Q)echo $(REV) > $(REVFILE)
 
-$(BLFS_FULL): $(BLFS_XML) $(BLFS_XML)/general.ent $(ALLXML) $(ALLXSL)
-	$(Q)cd $(BLFS_XML) && if [ -x git-version.sh ] ; then \
-	     echo "Processing BLFS version..."; \
+$(GLFS_FULL): $(GLFS_XML) $(GLFS_XML)/general.ent $(ALLXML) $(ALLXSL)
+	$(Q)cd $(GLFS_XML) && if [ -x git-version.sh ] ; then \
+	     echo "Processing GLFS version..."; \
 	     ./git-version.sh $(REV); \
 	fi
 	$(Q)[ -d $(RENDERTMP) ] || mkdir -p $(RENDERTMP)
-	@echo "Adjusting BLFS for revision $(REV)..."
+	@echo "Adjusting GLFS for revision $(REV)..."
 	$(Q)xsltproc --nonet --xinclude                          \
 	             --stringparam profile.revision $(REV)       \
-	             --output $(RENDERTMP)/blfs-prof.xml         \
-	             $(BLFS_XML)/stylesheets/lfs-xsl/profile.xsl \
-	             $(BLFS_XML)/index.xml
-	@echo "Validating the BLFS book..."
+	             --output $(RENDERTMP)/glfs-prof.xml         \
+	             $(GLFS_XML)/stylesheets/lfs-xsl/profile.xsl \
+	             $(GLFS_XML)/index.xml
+	@echo "Validating the GLFS book..."
 	$(Q)xmllint --nonet --noent --postvalid \
-	  -o $@ $(RENDERTMP)/blfs-prof.xml
+	  -o $@ $(RENDERTMP)/glfs-prof.xml
 	$(Q)echo $(REV) > $(REVFILE)
 
 all: update $(BOOK_XML)
 
 # If in detached head state, "git pull" returns an error, so switch back to
 # trunk before updating, and switch back to the branch/tag afterwards
-update: $(BLFS_XML) $(LFS_XML)
+update: $(GLFS_XML) $(LFS_XML)
 	@echo Updating the book sources
 ifneq (,$(LFS-BRANCH))
 	$(Q)cd $(LFS_XML) && \
@@ -197,11 +197,11 @@ ifneq (,$(LFS-BRANCH))
 	git pull && \
 	if [ $(LFS-BRANCH) != trunk ]; then git checkout $(LFS-BRANCH); fi
 endif
-ifneq (,$(BLFS-BRANCH))
-	$(Q)cd $(BLFS_XML) && \
+ifneq (,$(GLFS-BRANCH))
+	$(Q)cd $(GLFS_XML) && \
         git checkout trunk && \
         git pull && \
-        if [ $(BLFS-BRANCH) != trunk ]; then git checkout $(BLFS-BRANCH); fi
+        if [ $(GLFS-BRANCH) != trunk ]; then git checkout $(GLFS-BRANCH); fi
 endif
 
 $(LFS_XML):
@@ -214,13 +214,13 @@ ifneq (,$(LFS-BRANCH))
 	fi
 endif
 
-$(BLFS_XML):
-	@echo Getting the BLFS book sources...
+$(GLFS_XML):
+	@echo Getting the GLFS book sources...
 	$(Q)git clone $(GIT) $@
-ifneq (,$(BLFS-BRANCH))
-	$(Q)if [ $(BLFS-BRANCH) != trunk ]; then \
+ifneq (,$(GLFS-BRANCH))
+	$(Q)if [ $(GLFS-BRANCH) != trunk ]; then \
 	    cd $@ && \
-	    git checkout $(BLFS-BRANCH); \
+	    git checkout $(GLFS-BRANCH); \
 	fi
 endif
 # Clean up

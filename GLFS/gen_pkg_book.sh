@@ -12,9 +12,9 @@ TOPDIR=$2
 if test -z "$TOPDIR"; then
   TOPDIR=$(pwd)
 fi
-BLFS_FULL=$3
-if test -z "$BLFS_FULL"; then
-  BLFS_FULL=${TOPDIR}/blfs-xml/tmp/blfs-full.xml
+GLFS_FULL=$3
+if test -z "$GLFS_FULL"; then
+  GLFS_FULL=${TOPDIR}/glfs-xml/tmp/glfs-full.xml
 fi
 LFS_FULL=$4
 if test -z "$LFS_FULL"; then
@@ -30,7 +30,7 @@ declare GetVersion="${TOPDIR}/xsl/get_version.xsl"
 declare MakeScripts="${TOPDIR}/xsl/scripts.xsl"
 declare ListLFS="${TOPDIR}/xsl/list_lfs.xsl"
 declare BookHtml="${TOPDIR}/book-html"
-declare BLFS_XML="${TOPDIR}/blfs-xml"
+declare GLFS_XML="${TOPDIR}/glfs-xml"
 declare -a TARGET
 declare DEP_LEVEL
 declare SUDO
@@ -253,19 +253,19 @@ xsltproc --stringparam list    "$LIST"        \
 	 --maxdepth 5000 \
          -o ${BookXml} \
          ${MakeBook} \
-         $BLFS_FULL
+         $GLFS_FULL
 echo "making HTML book (may take some time...)"
 xsltproc -o ${BookHtml}/ \
          -stringparam chunk.quietly 1 \
-         ${BLFS_XML}/stylesheets/blfs-chunked.xsl \
+         ${GLFS_XML}/stylesheets/glfs-chunked.xsl \
          ${BookXml}
 if [ ! -d ${BookHtml}/stylesheets ]
   then mkdir -p ${BookHtml}/stylesheets
-  cp ${BLFS_XML}/stylesheets/lfs-xsl/*.css ${BookHtml}/stylesheets
+  cp ${GLFS_XML}/stylesheets/lfs-xsl/*.css ${BookHtml}/stylesheets
 fi
 if [ ! -d ${BookHtml}/images ]
   then mkdir -p ${BookHtml}/images
-  cp ${BLFS_XML}/images/*.png ${BookHtml}/images
+  cp ${GLFS_XML}/images/*.png ${BookHtml}/images
 fi
 for ht in ${BookHtml}/*.html
   do sed -i 's@\.\./stylesheets@stylesheets@' $ht

@@ -20,41 +20,41 @@ case $1 in
   icu*) # No version in PCKGVRS! Use version directly from xml book.
         # JH_PACK_INSTALL contains the path to this script, which is in the
         # parent dir of the book.
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     local VERSION1=$(sed -n 's/.*icu-major[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     local VERSION2=$(sed -n 's/.*icu-minor[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     VERSION=$VERSION1.$VERSION2
     ;;
   exiv*)
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     VERSION=$(sed -n 's/.*exiv2[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   flashplayer*)
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     VERSION=$(sed -n 's/.*flashplayer[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   pax*)
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     VERSION=$(sed -n 's/.*pax[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   psutils*)
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     VERSION=$(sed -n 's/.*psutils[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   soundtouch*)
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     VERSION=$(sed -n 's/.*soundtouch[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   unrar*)
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     VERSION=$(sed -n 's/.*unrar[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   xvid*)
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     VERSION=$(sed -n 's/.*xvid[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   xf86-video-intel)
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/x/installing/x7driver-intel.xml
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/x/installing/x7driver-intel.xml
     VERSION=$(sed -n '/<!--/!s/.*-version[^;][^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   jdk8*)
@@ -70,11 +70,11 @@ case $1 in
     VERSION=$(echo $1 | sed 's/^.*v//')
     ;;
   x264*) # can contain vd.d or just d.d, and now our package is not versioned!
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     VERSION=$(sed -n 's/.*x264[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   x265*) # can contain vd.d or just d.d, and now our package is not versioned!
-    local PACKENT=$(dirname $JH_PACK_INSTALL)/blfs-xml/packages.ent
+    local PACKENT=$(dirname $JH_PACK_INSTALL)/glfs-xml/packages.ent
     VERSION=$(sed -n 's/.*x265[^0-9]*\([^"]*\).*/\1/p' $PACKENT)
     ;;
   libuv*|Test-MockModule*|upower*|xdg-utils*|iso-codes*|SVT-AV1*|xdg-user-dirs*) # can contain -vd.d or just -d.d
@@ -96,15 +96,15 @@ echo ${VERSION,,}   # convert to lowercase, in case there is a capital letter
 # Export the previous function, since it is used by the others
 export -f extract_version
 # The other "official" functions, wrapInstall and packInstall, are exported
-# by "envars" (in LFS), and the scripts (in BLFS).
+# by "envars" (in LFS), and the scripts (in GLFS).
 
 wrapInstall() {
 # a bash command is passed as an argument (that may be a compound command).
 # It is executed by this function, after various set-ups...
 
 # Note that PKGDIR is changed to JH_UNPACKDIR
-# and PKG_DEST is changed to JH_PKG_DIR in BLFS tools.
-# The sed for PACKAGE is therefore not needed in BLFS,
+# and PKG_DEST is changed to JH_PKG_DIR in GLFS tools.
+# The sed for PACKAGE is therefore not needed in GLFS,
 # but it does not hurt, either.
 local PCKGVRS=$(basename $PKGDIR)
 local TGTPKG=$(basename $PKG_DEST)

@@ -146,7 +146,7 @@ chapter_targets() {       #
     case "${this_script}" in
       *addinguser)
 (
-# /var/lib may already exist and be owned by root if blfs tools
+# /var/lib may already exist and be owned by root if glfs tools
 # have been installed.
 cat << EOF
 	@export LFS=\$(MOUNT_PT) && \\
@@ -306,8 +306,8 @@ EOF
 .NOTPARALLEL:
 
 all:	ck_UID ck_terminal ck_mountpoint mk_SETUP mk_LUSER mk_SUDO mk_CHROOT mk_BOOT create-sbu_du-report
-ifeq (\$(ADD_BLFS_TOOLS),y)
-  all:    mk_BLFS_TOOL
+ifeq (\$(ADD_GLFS_TOOLS),y)
+  all:    mk_GLFS_TOOL
 endif
 ifeq (\$(ADD_CUSTOM_TOOLS),y)
   all:    mk_CUSTOM_TOOLS
@@ -317,7 +317,7 @@ all:
 EOF
 ) >> $MKFILE
 # With systemd, the commands in chapter 9 do not create a
-# valid /etc/resolv.conf, so that if blfs_tools are installed, and
+# valid /etc/resolv.conf, so that if glfs_tools are installed, and
 # make-ca is run, it cannot connect. In this case, resolv.conf
 # from the host has been copied, and we need to remove it now.
 if [ "$INITSYS" = systemd ]; then
@@ -377,15 +377,15 @@ mk_BOOT: mk_CHROOT | devices
 	@( sudo \$(CHROOT1) -c "cd \$(SCRIPT_ROOT) && make BREAKPOINT=\$(BREAKPOINT) BOOT")
 	@touch \$@
 
-ifeq (\$(ADD_BLFS_TOOLS),y)
-mk_BLFS_TOOL: create-sbu_du-report | devices
-	@\$(call sh_echo_PHASE,Building BLFS_TOOL)
-	@sudo \$(CHROOT1) -c "make -C $BLFS_ROOT/work"
+ifeq (\$(ADD_GLFS_TOOLS),y)
+mk_GLFS_TOOL: create-sbu_du-report | devices
+	@\$(call sh_echo_PHASE,Building GLFS_TOOL)
+	@sudo \$(CHROOT1) -c "make -C $GLFS_ROOT/work"
 	@touch \$@
 endif
 ifeq (\$(ADD_CUSTOM_TOOLS),y)
-ifeq (\$(ADD_BLFS_TOOLS),y)
-mk_CUSTOM_TOOLS: mk_BLFS_TOOL | devices
+ifeq (\$(ADD_GLFS_TOOLS),y)
+mk_CUSTOM_TOOLS: mk_GLFS_TOOL | devices
 else
 mk_CUSTOM_TOOLS: create-sbu_du-report | devices
 endif
@@ -452,7 +452,7 @@ SUDO:         $SUDO_TGT
 EOF
 ) >> $MKFILE
 # With systemd, the commands in chapter 9 do not create a
-# valid /etc/resolv.conf, so that if blfs_tools are installed, and
+# valid /etc/resolv.conf, so that if glfs_tools are installed, and
 # make-ca is run, it cannot connect. We just copy resolv.conf
 # from the host. We'll remove it at the end.
 if [ "$INITSYS" = systemd ]; then

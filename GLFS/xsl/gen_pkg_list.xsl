@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 
-<!-- Takes the blfs-full.xml file and extract a list
+<!-- Takes the glfs-full.xml file and extract a list
      of packages obeying packdesc.dtd + looks for already
      installed packages in the tracking file (stringparam
      'installed-packages') -->
@@ -65,7 +65,7 @@
         </sublist>
         <xsl:text>&#xA;&#xA;  </xsl:text>
       </list>
-<!-- How to have blfs-bootscripts versionned? Do not know, so
+<!-- How to have glfs-bootscripts versionned? Do not know, so
      avoid it (TODO ?) -->
       <xsl:apply-templates select="//part[not(@id='introduction')]"/>
     </princList>
@@ -104,15 +104,15 @@
     <xsl:choose>
 <!-- Never update linux headers -->
       <xsl:when test="./productname='linux-headers'"/>
-<!-- Gcc version is taken from BLFS -->
+<!-- Gcc version is taken from GLFS -->
       <xsl:when test="./productname='gcc'"/>
-<!-- Shadow version is taken from BLFS -->
+<!-- Shadow version is taken from GLFS -->
       <xsl:when test="./productname='shadow'"/>
-<!-- Vim version is taken from BLFS -->
+<!-- Vim version is taken from GLFS -->
       <xsl:when test="./productname='vim'"/>
-<!-- Dbus version is taken from BLFS -->
+<!-- Dbus version is taken from GLFS -->
       <xsl:when test="./productname='dbus'"/>
-<!-- Systemd version is taken from BLFS -->
+<!-- Systemd version is taken from GLFS -->
       <xsl:when test="./productname='systemd'"/>
 <!-- Same for python3 -->
       <xsl:when test="./productname='Python'"/>
