@@ -124,7 +124,7 @@
    MENU "BOOK Settings"
 
       Choose BOOK: You have two choices: "Linux from scratch" or
-      "Beyond Linux From Scratch (see help)"
+      "Gaming Linux From Scratch (see help)"
          The GLFS part is described in README.GLFS
 
       Init system: You have two choices: "LFS SysV" or "LFS systemd" (or

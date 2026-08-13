@@ -146,11 +146,11 @@ EOF
 # plasma-activities-* are in kf-apps, so remove them from plasma.
 # the test is for any compound actually, but prevents another test
 # anyway.
-    if [ "${pack#plasma-activities}" != "$pack" ]; then continue; fi
+    #if [ "${pack#plasma-activities}" != "$pack" ]; then continue; fi
     if grep -q -E 'x7|xcb' $file; then # this is an xorg package
       packname=$pack
-# We extract the version from the ENTITY parts of the .xml file.
-      packversion=$(grep "ENTITY ${pack}-version" $file | \
+# We extract the version from the ENTITY parts of the packages.ent file.
+      packversion=$(grep "ENTITY ${pack}-version" ${GLFS_DIR}/packages.ent | \
 	            sed 's@[^"]*"\([^"]*\).*@\1@')
     else
       packname=${pack%-[[:digit:]]*}

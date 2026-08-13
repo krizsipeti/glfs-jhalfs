@@ -49,7 +49,7 @@
 
   3.1 INSTALLATION ON A RUNNING LFS SYSTEM
 
-     Select "Use Book --> Beyond Linux From Scratch" in the jhalfs menu:
+     Select "Use Book --> Gaming Linux From Scratch" in the jhalfs menu:
   The tools are installed in $HOME$GLFS_ROOT (the default for $GLFS_ROOT
   is /glfs_root). The GLFS book is downloaded or copied to its directory.
   The tracking directory (see below) is created (if it does not already

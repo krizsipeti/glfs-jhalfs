@@ -208,7 +208,7 @@ step 10: install the GLFS tools: run
   $ make
   - Fill in the menu:
 BOOK Settings  --->
-    Choose BOOK (Beyond Linux From Scratch (see help))  --->
+    Choose BOOK (Gaming Linux From Scratch (see help))  --->
     Init system (GLFS SysV/GLFS systemd)  --->
     XML Source of Book (retrieved from git repository)  --->
 (trunk) Which point in git history? (NEW)
