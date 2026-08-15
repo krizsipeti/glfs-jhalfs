@@ -53,7 +53,7 @@ cat >$SPECIAL_FILE << EOF
      the sect2 with id "xorg-env" is referred to at several
      places in the book. We have added it to the list of non
      versioned packages. -->
-    <xsl:when test="@id='xorg7'">
+    <xsl:when test="@id='xorg7' or @id='basic-xorg-7'">
       <xsl:apply-templates select="child::sect2" mode="special"/>
     </xsl:when>
 EOF

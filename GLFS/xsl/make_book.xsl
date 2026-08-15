@@ -137,7 +137,7 @@
                 select="//sect1[(contains(@id,'xorg7') or
                                  contains(@id,'frameworks') or
                                  contains(@id,'plasma-build') or
-                                 contains(@id,'xcb-utilities'))
+                                 contains(@id,'xcb-utils'))
                                  and .//userinput/literal[contains(string(),
                                             concat($list,'-'))]]"
                  mode="compound">
@@ -166,7 +166,7 @@
           <xsl:when test="contains(concat(' ',normalize-space($list),' '),
                                    concat(' ',@linkend,' '))">
             <xsl:choose>
-              <xsl:when test="@linkend='x-window-system' or @linkend='xorg7'">
+              <xsl:when test="@linkend='x-window-system' or @linkend='xorg7' or @linkend='basic-xorg-7'">
                 <xref linkend="xorg7-server"/>
               </xsl:when>
               <xsl:when test="@linkend='server-mail'">
@@ -250,7 +250,7 @@
           <xsl:when test="contains(concat(' ',normalize-space($list),' '),
                                    concat(' ',@linkend,' '))">
             <xsl:choose>
-              <xsl:when test="@linkend='x-window-system' or @linkend='xorg7'">
+              <xsl:when test="@linkend='x-window-system' or @linkend='xorg7' or @linkend='basic-xorg-7'">
                 <xref linkend="xorg7-server"/>
               </xsl:when>
               <xsl:when test="@linkend='server-mail'">
@@ -324,7 +324,7 @@
           <xsl:when test="contains(concat(' ',normalize-space($list),' '),
                                    concat(' ',@linkend,' '))">
             <xsl:choose>
-              <xsl:when test="@linkend='x-window-system' or @linkend='xorg7'">
+              <xsl:when test="@linkend='x-window-system' or @linkend='xorg7' or @linkend='basic-xorg-7'">
                 <xref linkend="xorg7-server"/>
               </xsl:when>
               <xsl:when test="@linkend='server-mail'">
@@ -402,7 +402,7 @@
           <xsl:when test="contains(concat(' ',normalize-space($list),' '),
                                    concat(' ',@linkend,' '))">
             <xsl:choose>
-              <xsl:when test="@linkend='x-window-system' or @linkend='xorg7'">
+              <xsl:when test="@linkend='x-window-system' or @linkend='xorg7' or @linkend='basic-xorg-7'">
                 <xref linkend="xorg7-server"/>
               </xsl:when>
               <xsl:when test="@linkend='server-mail'">
@@ -528,7 +528,7 @@
      sect1 -->
     <xsl:variable name="line">
       <xsl:call-template name="match-tarball">
-        <xsl:with-param name="package" select="concat(' ',$package,'-')"/>
+        <xsl:with-param name="package" select="concat($package,'-')"/>
         <xsl:with-param name="cat-md5"
                         select="string(.//userinput[starts-with(string(),'cat ')])"/>
       </xsl:call-template>
@@ -667,61 +667,61 @@ name=$(echo $packagedir | sed 's/-[[:digit:]].*//')
      and end with a dash '-'. We must exclude lines starting with
      a hash '#' too. -->
   <xsl:template name="match-tarball">
-    <xsl:param name="package"/>
-    <xsl:param name="cat-md5"/>
-    <xsl:variable name="tarball"
-                  select="substring-before(
-                             substring-after(
-                                $cat-md5,
-                                substring-before(
-                                   $cat-md5,
-                                   $package
-                                )
-                             ),
-                             '&#xA;'
-                          )"/>
+  <xsl:param name="package"/>
+  <xsl:param name="cat-md5"/>
+      <xsl:variable name="tarball"
+                    select="substring-before(
+                               substring-after(
+                                  $cat-md5,
+                                  substring-before(
+                                    $cat-md5,
+                                    $package
+                                  )
+                               ),
+                               '&#xA;'
+                            )"/>
 <!-- To get the line, we need to break at a linefeed, but just before
      the found tarball. So we backup 64 chars to be sure to be in the
      preceding line (64 chars is twice the length of a md5 hash). -->
-    <xsl:variable name="cut"
-    select="string-length(substring-before($cat-md5,$tarball)) - 64"/>
-    <xsl:variable name="line"
-                  select="substring-before(
-                             substring-after(
-                                substring($cat-md5,$cut),
-                                '&#xA;'
-                             ),
-                             '&#xA;'
-                          )"/>
-    <xsl:choose>
-      <!-- tarball may be empty when we have found no match. For example
+      <xsl:variable name="cut"
+                    select="string-length(substring-before($cat-md5,$tarball)) - 64"/>
+      <xsl:variable name="line"
+                    select="substring-before(
+                               substring-after(
+                                  substring($cat-md5,$cut),
+                                  '&#xA;'
+                               ),
+                               '&#xA;'
+                            )"/>
+      <xsl:choose>
+        <!-- tarball may be empty when we have found no match. For example
            when the current element is plasma and package is kwallet.
            This can happen because the test for kwallet- matches
            kwallet-pam in plasma, while kwallet is in kf6.
            The test below fails so that we call again the tarball
            template, with a cat-md5 variable which does not contain
            kwallet. We just do nothing in this case. -->
-      <xsl:when test="$tarball=''"/>
-      <!-- This is the test for matching $package-<digit>. We
+        <xsl:when test="$tarball=''"/>
+        <!-- This is the test for matching $package-<digit>. We
            change all digits to X in tarball (which also contains a space
            before), and in $package (because it may also contain
            digits). We then compare both strings.-->
-      <xsl:when test="contains(translate($tarball,'0123456789',
-                                                  'XXXXXXXXXX'),
-                        concat(translate($package,'0123456789',
-                                                  'XXXXXXXXXX'),'X')) and
-                      not(starts-with($line,'#'))">
-        <xsl:copy-of select="$line"/>
-      </xsl:when>
-      <xsl:otherwise><!-- this is not the right tarball -->
-        <xsl:call-template name="match-tarball">
-          <xsl:with-param name="package" select="$package"/>
-          <xsl:with-param name="cat-md5"
-                          select="substring-after($cat-md5,$tarball)"/>
-        </xsl:call-template>
-      </xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>
+        <xsl:when test="contains(translate($tarball,'0123456789',
+                                                    'XXXXXXXXXX'),
+                                 concat(translate($package,'0123456789',
+                                                           'XXXXXXXXXX'),'X')) and
+                                                            not(starts-with($line,'#'))">
+          <xsl:copy-of select="$line"/>
+        </xsl:when>
+        <xsl:otherwise><!-- this is not the right tarball -->
+          <xsl:call-template name="match-tarball">
+            <xsl:with-param name="package" select="$package"/>
+            <xsl:with-param name="cat-md5"
+                            select="substring-after($cat-md5,$tarball)"/>
+          </xsl:call-template>
+    </xsl:otherwise>
+  </xsl:choose>
+</xsl:template>
 
   <xsl:template name="inst-instr">
     <!-- This template is necessary because of the "kapidox" case in kf6:

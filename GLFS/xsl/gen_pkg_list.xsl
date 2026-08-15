@@ -362,6 +362,8 @@
 <!-- First internal dependencies -->
     <xsl:for-each select=".//xref">
       <xsl:choose>
+<!-- Avoid dummy dependencies -->
+        <xsl:when test="contains(preceding-sibling::text()[1], 'required for')"/>
 <!-- Avoid depending of myself -->
         <xsl:when test="ancestor::*[@id=current()/@linkend]"/>
 <!-- do not depend on something which is not a dependency -->
@@ -370,7 +372,7 @@
         <xsl:when test="contains(@linkend,'xorg7-') or
                         @linkend='kf6-frameworks' or
                         @linkend='plasma-build' or
-                        @linkend='xcb-utilities'">
+                        @linkend='xcb-utils'">
           <xsl:call-template name="expand-deps">
             <xsl:with-param name="section">
               <xsl:value-of select="@linkend"/>

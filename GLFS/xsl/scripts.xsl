@@ -318,6 +318,10 @@ exit
         <xsl:text>
 cd $SRC_DIR</xsl:text>
         <!-- Download information is in bridgehead tags -->
+        <xsl:if test="not(bridgehead[@renderas = 'sect3' and contains(string(), 'Package Information')])">
+          <!-- No matching bridgehead exists for Package Information -->
+          <xsl:apply-templates select="itemizedlist[1]" mode="multipackage"/>
+        </xsl:if>
         <xsl:apply-templates select="bridgehead[@renderas='sect3']"/>
       </xsl:when><!-- @role="package" -->
 
@@ -325,7 +329,7 @@ cd $SRC_DIR</xsl:text>
         <xsl:apply-templates select=".//screen[./userinput]"/>
       </xsl:when>
 
-      <xsl:when test="@role = 'installation'">
+      <xsl:when test="@role = 'installation' or (*[1][self::title] and contains(translate(*[1], 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'installation'))">
         <xsl:if test="not(preceding-sibling::sect2[@role = 'installation'])">
           <xsl:call-template name="unpack">
             <xsl:with-param name="want-stats" select="$want-stats"/>
@@ -506,7 +510,7 @@ echo "</xsl:text>
       <xsl:when test="contains(string(),'Package Information')">
         <xsl:apply-templates select="following-sibling::itemizedlist
                              [preceding-sibling::bridgehead[1]=current()]"
-                             mode="package"/>
+                             mode="multipackage"/>
       </xsl:when>
       <!-- Additional package information -->
       <!-- special cases for llvm -->
@@ -546,6 +550,33 @@ echo "</xsl:text>
                              mode="md5"/>
       </xsl:with-param>
       <xsl:with-param name="varname" select="'PACKAGE'"/>
+    </xsl:call-template>
+  </xsl:template>
+
+  <xsl:template match="itemizedlist" mode="multipackage">
+    <xsl:for-each select="listitem">
+      <xsl:apply-templates select="." mode="package">
+        <xsl:with-param name="varname">
+          <xsl:choose>
+            <xsl:when test="position() = 1">
+              <xsl:text>PACKAGE</xsl:text>
+            </xsl:when>
+            <xsl:otherwise>
+              <xsl:value-of select="concat('PACKAGE', position() - 1)"/>
+            </xsl:otherwise>
+          </xsl:choose>
+        </xsl:with-param>
+      </xsl:apply-templates>
+    </xsl:for-each>
+  </xsl:template>
+
+  <xsl:template match="listitem" mode="package">
+    <xsl:param name="varname" select="''"/>
+    <xsl:call-template name="download-file">
+      <xsl:with-param name="httpurl">
+        <xsl:value-of select="./para/ulink/@url"/>
+      </xsl:with-param>
+      <xsl:with-param name="varname" select="$varname"/>
     </xsl:call-template>
   </xsl:template>
 

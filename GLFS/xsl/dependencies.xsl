@@ -28,7 +28,7 @@
     <xsl:variable name="depname">
       <xsl:choose>
         <xsl:when test="@name='x-window-system'">xinit</xsl:when>
-        <xsl:when test="@name='xorg7'">xinit</xsl:when>
+        <xsl:when test="@name='xorg7' or @name='basic-xorg-7'">xinit</xsl:when>
         <xsl:when test="@name='server-mail'">
           <xsl:value-of select="$MTA"/>
         </xsl:when>
