@@ -101,7 +101,7 @@ EOF
 done
 
 # Taking packages contained in pages installing several packages (x7* except
-# x7driver, xcb-utilities), as versionned modules. We also write a dependency
+# x7driver, xcb-utils), as versionned modules. We also write a dependency
 # expansion when a dep is of the form xorg7-something or xcb-utils.
 # Since that is another
 # template, we need a temporary file, which we shall concatenate at the end

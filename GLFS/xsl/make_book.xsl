@@ -544,7 +544,7 @@
      So the same functions work in all cases.-->
       <xsl:variable name="md5sum" select="substring-before($line,' ')"/>
       <xsl:variable name="download-dir" select="substring-before(substring-after($line,' '),' ')"/>
-      <xsl:variable name="tarball" select="substring-after(substring-after($line,' '),' ')"/>
+      <xsl:variable name="tarball" select="$line"/>
       <!-- We extract install instructions from the userinput containing
            a loop. There is always one pushd and one popd command.
            Problem is there may be more than one popd (case of kapidox
@@ -580,7 +580,7 @@
               <para>Download (HTTP): <xsl:element name="ulink">
                 <xsl:attribute name="url">
                   <xsl:value-of
-                     select=".//para[contains(string(),'(HTTP)')]/ulink/@url"/>
+                     select=".//para[contains(string(),'Download:')]//ulink/@url"/>
                   <xsl:value-of select="$download-dir"/>
                   <!-- $download-dir contains the trailing / for xorg,
                        but not for KDE... -->
@@ -607,7 +607,7 @@
               </para>
             </listitem>
             <!-- don't use FTP, although they are available for xorg -->
-            <listitem>
+            <!-- <listitem>
               <para>Download (FTP): <ulink url=" "/>
               </para>
             </listitem>
@@ -615,7 +615,7 @@
               <para>
                 Download MD5 sum: <xsl:value-of select="$md5sum"/>
               </para>
-            </listitem>
+            </listitem> -->
           </itemizedlist>
           <!-- If there is an additional download, we need to output that -->
           <xsl:if test=".//bridgehead[contains(string(),'Additional')]">
@@ -684,7 +684,7 @@ name=$(echo $packagedir | sed 's/-[[:digit:]].*//')
      the found tarball. So we backup 64 chars to be sure to be in the
      preceding line (64 chars is twice the length of a md5 hash). -->
       <xsl:variable name="cut"
-                    select="string-length(substring-before($cat-md5,$tarball)) - 64"/>
+                    select="string-length(substring-before($cat-md5,$tarball))"/>
       <xsl:variable name="line"
                     select="substring-before(
                                substring-after(
