@@ -36,7 +36,7 @@ EXCEPTIONS=$(grep 'ENTITY.*version[ ]*"[^0-9"&.].*[0-9]' ${GLFS_DIR}/packages.en
              sed 's@^[^"]*"\([^"]*\)".*@\1@')
 
 # Non-versioned packages:
-NV_LIST="postlfs-config-profile postlfs-config-random postlfs-config-vimrc \
+NV_LIST="bash-profile postlfs-config-profile postlfs-config-random postlfs-config-vimrc \
 initramfs xorg-env kde-pre-install-config kf6-intro \
 lxqt-post-install ojdk-conf tex-path"
 # lxqt-pre-install does not contain any instruction
