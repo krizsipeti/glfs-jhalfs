@@ -67,7 +67,7 @@
       </list>
 <!-- How to have glfs-bootscripts versionned? Do not know, so
      avoid it (TODO ?) -->
-      <xsl:apply-templates select="//part[not(@id='introduction')]"/>
+      <xsl:apply-templates select="//part"/>
     </princList>
   </xsl:template>
 
@@ -146,7 +146,7 @@
                                                '123456789',
                                                '000000000'),
                                       '-0')
-                            ]) &gt; 0">
+                            ]) &gt; 0 or @id='introduction'">
       <xsl:text>  </xsl:text>
       <list>
         <xsl:attribute name="id"><xsl:value-of select="@id"/></xsl:attribute>
@@ -167,7 +167,7 @@
                                                '123456789',
                                                '000000000'),
                                       '-0')
-                            ]) &gt; 0 or @id='postlfs-config'">
+                            ]) &gt; 0 or @id='postlfs-config' or @id='preparing'">
 <!-- With the removal of lsb-release, there are no more versioned package
      in the After LFS configuration issue chapter, so test explicitly -->
       <xsl:text>    </xsl:text>
